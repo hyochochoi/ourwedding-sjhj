@@ -2,12 +2,12 @@ import { useRef, useState, type TouchEvent } from "react";
 import { Section } from "@/components/wedding/Section";
 
 const CARDS = [
-  { title: "식사", lines: ["뷔페 · 9층 웨딩홀 옆 연회장 이용"] },
-  { title: "주차", lines: ["하객 주차 2시간 무료", "홀 내부 주차 정산기 등록 필요"] },
-  { title: "ATM", lines: ["1층 · 기업은행 ATM", "9층 · 하나은행 ATM"] },
+  { title: "식사 안내", lines: ["• 뷔페식", "• 동일층(9층) 연회장 이용"] },
+  { title: "주차 안내", lines: ["• 하객 주차 2시간 무료", "• 9층 주차 정산기 등록 필요"] },
+  { title: "ATM 안내", lines: ["• 웨딩홀 9층 ATM 1대", "• 도보 2분 기업은행 ATM"] },
   {
-    title: "포토부스",
-    lines: ["홀 입구에 포토부스 위치", "즉석 인화 사진과 함께 오늘의 추억을 남겨주세요."],
+    title: "포토부스 안내",
+    lines: ["• 웨딩홀 입구 포토부스", "• 즉석 인화 사진과 함께 오늘의 추억을 남겨주세요."],
   },
 ];
 

@@ -46,7 +46,7 @@ export const GROOM_ACCOUNTS: Account[] = [
 export const BRIDE_ACCOUNTS: Account[] = [
   { relation: "신부", name: "최효정", bank: "신한은행", number: "110535219167" },
   { relation: "신부 아버지", name: "최진혁", bank: "국민은행", number: "22460104028890" },
-  { relation: "신부 어머니", name: "정대영", bank: "기업은행", number: "01063695184" },
+  { relation: "신부 어머니", name: "정대영", bank: "기업은행", number: "41803954401015" },
 ];
 
 /** 하객 사진 업로드용 구글 드라이브 폴더 링크 (받는 즉시 교체) */

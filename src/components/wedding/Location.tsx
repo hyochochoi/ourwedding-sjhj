@@ -22,10 +22,10 @@ const DIRECTIONS = [
     Icon: TrainFront,
     items: [
       <>
-        <strong>정발산역 1번 출구</strong> · 도보 10분
+        <strong>🟠3호선 정발산역 1번 출구</strong> · 도보 10분
       </>,
       <>
-        <strong>마두역 4번 출구</strong> · 도보 10분
+        <strong>🟠3호선 마두역 4번 출구</strong> · 도보 10분
       </>,
     ],
   },
