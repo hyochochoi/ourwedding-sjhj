@@ -20,6 +20,7 @@ export type Database = {
           created_at: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -43,6 +44,7 @@ export type Database = {
           pos_y: number
           star_type: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           color_index?: number
@@ -72,6 +74,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -95,6 +98,7 @@ export type Database = {
           id: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
@@ -127,6 +131,7 @@ export type Database = {
           reminder_consent: boolean
           side: string
         }
+        ComputedFields: never
         Insert: {
           attendance: string
           companion?: string | null
@@ -161,7 +166,7 @@ export type Database = {
     }
     Functions: {
       get_guestbook_stars: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           color_index: number
           id: string
