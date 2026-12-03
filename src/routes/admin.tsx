@@ -91,9 +91,6 @@ function AdminPage() {
     );
   }
 
-  const attending = data.rsvps.filter((r) => r.attendance === "참석");
-  const people = attending.reduce((sum, r) => sum + (r.guest_count || 0), 0);
-
   return (
     <div className="mx-auto min-h-screen w-full max-w-[640px] px-4 py-8">
       <h1 className="serif-title text-lg">신랑 · 신부 관리</h1>
@@ -106,10 +103,7 @@ function AdminPage() {
         </TabsList>
 
         <TabsContent value="rsvp" className="space-y-3 pt-4">
-          <p className="text-sm">
-            응답 {data.rsvps.length}건 · 참석 {attending.length}건 · 총 {people}명 · 리마인드 동의{" "}
-            {data.rsvps.filter((r) => r.reminder_consent).length}명
-          </p>
+          <RsvpList rsvps={data.rsvps} />
           <ResetControl
             label="응답 내역 초기화"
             onReset={async (confirmation) => {
@@ -117,55 +111,6 @@ function AdminPage() {
               await login();
             }}
           />
-          <MealEstimateCharts rsvps={data.rsvps} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {["신부", "신랑"].map((side) => (
-              <RsvpChart key={side} side={side} rsvps={data.rsvps.filter((r) => r.side === side)} />
-            ))}
-          </div>
-          {data.rsvps.some((r) => r.side !== "신랑" && r.side !== "신부") && (
-            <p className="text-xs text-muted-foreground">
-              기존 미지정 응답{" "}
-              {data.rsvps.filter((r) => r.side !== "신랑" && r.side !== "신부").length}건
-            </p>
-          )}
-          {["신부", "신랑"].map((side) => {
-            const sideRsvps = data.rsvps.filter((r) => r.side === side);
-            return (
-              <section key={side} className="space-y-2">
-                <h2 className="text-sm font-semibold">{side} 측 상세 응답</h2>
-                {sideRsvps.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">아직 응답이 없습니다.</p>
-                ) : (
-                  sideRsvps.map((r) => (
-                    <div key={r.id} className="soft-card p-3 text-xs">
-                      <p className="text-sm">{r.name}</p>
-                      <p className="mt-1 text-muted-foreground">
-                        {r.attendance} · {r.guest_count}명 {r.phone ? `· ${r.phone}` : ""}{" "}
-                        {r.reminder_consent ? "· 리마인드 동의" : ""}
-                      </p>
-                    </div>
-                  ))
-                )}
-              </section>
-            );
-          })}
-          {data.rsvps.some((r) => r.side !== "신랑" && r.side !== "신부") && (
-            <section className="space-y-2">
-              <h2 className="text-sm font-semibold">기존 미지정 상세 응답</h2>
-              {data.rsvps
-                .filter((r) => r.side !== "신랑" && r.side !== "신부")
-                .map((r) => (
-                  <div key={r.id} className="soft-card p-3 text-xs">
-                    <p className="text-sm">{r.name}</p>
-                    <p className="mt-1 text-muted-foreground">
-                      {r.attendance} · {r.guest_count}명 {r.phone ? `· ${r.phone}` : ""}{" "}
-                      {r.reminder_consent ? "· 리마인드 동의" : ""}
-                    </p>
-                  </div>
-                ))}
-            </section>
-          )}
         </TabsContent>
 
         <TabsContent value="stars" className="space-y-3 pt-4">
@@ -607,6 +552,74 @@ function PhotoManager({ code }: { code: string }) {
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+function RsvpList({ rsvps }: { rsvps: AdminData["rsvps"] }) {
+  const [filter, setFilter] = useState<"전체" | "신랑" | "신부">("전체");
+  const yes = rsvps.filter((r) => r.attendance === "참석");
+  const people = yes.reduce((sum, r) => sum + (r.guest_count || 0), 0);
+  const no = rsvps.length - yes.length;
+  const list = filter === "전체" ? rsvps : rsvps.filter((r) => r.side === filter);
+  return (
+    <section className="space-y-4">
+      <h2 className="text-center text-lg font-semibold tracking-[0.3em]">RSVP LIST</h2>
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          ["총 회신", rsvps.length],
+          ["참석 인원", people],
+          ["불참", no],
+        ].map(([label, value]) => (
+          <div key={label} className="soft-card p-3 text-center">
+            <p className="text-xs text-muted-foreground">{label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-2">
+        {(["전체", "신랑", "신부"] as const).map((f) => (
+          <Button
+            key={f}
+            size="sm"
+            variant={filter === f ? "default" : "outline"}
+            onClick={() => setFilter(f)}
+          >
+            {f === "전체" ? f : `${f}측`}
+          </Button>
+        ))}
+      </div>
+      <div className="space-y-2">
+        {list.length === 0 && (
+          <p className="py-6 text-center text-sm text-muted-foreground">아직 응답이 없습니다.</p>
+        )}
+        {list.map((r) => (
+          <div key={r.id} className="soft-card p-4">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-base font-medium">
+                {r.name}
+                <span className="ml-2 text-xs text-muted-foreground">{r.side}측</span>
+              </p>
+              <span
+                className={
+                  r.attendance === "참석"
+                    ? "rounded-full bg-primary px-3 py-1 text-xs text-primary-foreground"
+                    : "rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground"
+                }
+              >
+                {r.attendance}
+              </span>
+            </div>
+            <p className="mt-1 text-sm">
+              {r.guest_count}명
+              {r.reminder_consent && r.phone ? ` · 리마인드 ${r.phone}` : ""}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {new Date(r.created_at).toLocaleString("ko-KR")}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

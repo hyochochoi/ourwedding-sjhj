@@ -20,7 +20,7 @@ import {
   type Contact,
 } from "@/lib/wedding-data";
 
-function AccountRow({ account, contact }: { account: Account; contact?: Contact }) {
+function AccountRow({ account, contact }: { account: Account; contact?: Contact | undefined }) {
   const [copied, setCopied] = useState(false);
   const full = `${account.bank} ${account.number} ${account.name}`;
   const tel = contact?.phone.replace(/\D/g, "");

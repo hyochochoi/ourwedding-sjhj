@@ -1,9 +1,9 @@
 export const WEDDING = {
   groom: { name: "이상진", father: "이승학", mother: "박영미" },
   bride: { name: "최효정", father: "최진혁", mother: "정대영" },
-  /** 2027년 3월 14일 13:00 (KST) */
+  /** 2027년 03월 14일 13:00 (KST) */
   dateISO: "2027-03-14T13:00:00+09:00",
-  dateLabel: "2027년 3월 14일 일요일 오후 1시",
+  dateLabel: "2027년 03월 14일 일요일 오후 1시",
   venue: "일산 웨스턴빌리프",
   hall: "9층 그랜드홀",
   address: "경기도 고양시 일산동구 정발산로 24 웨스턴타워 3차 9층",

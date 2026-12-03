@@ -703,3 +703,7 @@ body {
 .stroke-envelope-shade {
   stroke: var(--envelope-shade);
 }
+
+.stamp-edge {
+  background: radial-gradient(circle, transparent 2.4px, var(--paper) 2.8px) -4px -4px / 8px 8px;
+}
