@@ -707,3 +707,63 @@ body {
 .stamp-edge {
   background: radial-gradient(circle, transparent 2.4px, var(--paper) 2.8px) -4px -4px / 8px 8px;
 }
+
+/* Reference stationery: scoped to the opening screen. */
+:root {
+  --intro-background: oklch(0.93 0.028 15);
+  --intro-envelope: oklch(0.78 0.061 13);
+  --intro-fold: oklch(0.67 0.073 13);
+  --intro-ink: oklch(0.43 0.035 12);
+  --intro-gold: oklch(0.70 0.09 83);
+  --intro-light: oklch(0.99 0.01 30);
+  --intro-shadow: 0 8px 15px color-mix(in oklab, var(--intro-fold) 23%, transparent);
+  --intro-fibers: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23806060' opacity='.16' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.stationery-intro {
+  --envelope: var(--intro-envelope);
+  --envelope-shade: var(--intro-fold);
+  --envelope-shadow: var(--intro-shadow);
+  background-color: var(--intro-background);
+  background-image:
+    radial-gradient(ellipse 1.2px 2px at 12% 20%, var(--intro-gold) 65%, transparent 95%),
+    radial-gradient(ellipse 1.8px 1px at 72% 68%, var(--intro-gold) 65%, transparent 95%),
+    radial-gradient(ellipse 1px 1.4px at 43% 45%, var(--intro-gold) 65%, transparent 95%),
+    radial-gradient(ellipse 1px 2px at 83% 16%, var(--intro-gold) 65%, transparent 95%),
+    var(--intro-fibers);
+  background-size: 89px 123px, 137px 97px, 173px 159px, 211px 193px, 160px 160px;
+}
+.intro-heading {
+  color: var(--intro-ink);
+  font-family: "NanumSquare", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.reference-envelope {
+  aspect-ratio: 1.42;
+  box-shadow: var(--intro-shadow);
+}
+.reference-envelope .envelope-finish {
+  background-image: var(--intro-fibers);
+  opacity: .6;
+  mix-blend-mode: multiply;
+}
+.reference-envelope .envelope-flap {
+  filter: drop-shadow(0 2px 1.5px var(--intro-fold));
+}
+.reference-envelope .envelope-front > path:nth-child(n+4) {
+  stroke: color-mix(in oklab, var(--intro-light) 55%, var(--intro-envelope));
+  stroke-width: .25;
+}
+.intro-stamp {
+  top: 39%;
+  left: 39%;
+  width: 22%;
+}
+.intro-footer {
+  color: var(--intro-ink);
+}
+.intro-footer p:first-child { word-spacing: .22em; }
+@media (max-height: 650px) {
+  .stationery-intro > div { padding-block: 32px; }
+}

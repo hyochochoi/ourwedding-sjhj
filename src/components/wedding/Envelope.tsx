@@ -1,22 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
-import { WEDDING } from "@/lib/wedding-data";
 import { cn } from "@/lib/utils";
 import { WEDDING_PHOTOS } from "@/lib/wedding-photos";
 
 const STAMP_PHOTO = WEDDING_PHOTOS[1]?.src ?? WEDDING_PHOTOS[0]?.src ?? "";
 
 type Phase = "closed" | "opening" | "rising" | "open";
-
-const WAX_PALETTES = {
-  pearl: { light: "#FFFFFF", mid: "#F4F1EA", dark: "#D6D0C4", edge: "#B8B1A5", ink: "#A59E8E" },
-  burgundy: { light: "#B8404E", mid: "#8C1D2C", dark: "#5E0F1C", edge: "#45090F", ink: "#45090F" },
-  rose: { light: "#DDA5AA", mid: "#B8737C", dark: "#8A4D56", edge: "#6B3841", ink: "#6B3841" },
-  ice: { light: "#B4CCDA", mid: "#7F9EB3", dark: "#566F82", edge: "#415667", ink: "#415667" },
-} as const;
-
-const WAX = WAX_PALETTES.pearl;
 
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
@@ -42,13 +32,10 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
   const lifted = phase === "rising" || phase === "open";
 
   return (
-    <div className="cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground">
-      <div className="mx-auto flex min-h-full max-w-[320px] flex-col items-center justify-center py-10">
+    <div className="stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground">
+      <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col items-center justify-center py-12">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
-          <h1 className="text-center text-2xl font-medium tracking-[0.45em] text-foreground">INVITATION</h1>
-          <p className="mt-4 text-center text-base font-medium leading-relaxed text-foreground/90">
-            {guestName === "소중한 분" ? "소중한 날, 당신을 초대합니다." : `To. ${guestName}`}
-          </p>
+          <h1 className="intro-heading text-center">I N V I T A T I O N</h1>
         </div>
 
         <Button
@@ -57,9 +44,9 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
           onClick={open}
           aria-label="봉투 열기"
           className={cn(
-            "envelope-stage relative block h-[210px] w-full shrink-0 rounded-none p-0 hover:bg-transparent",
-            phase === "closed" && "envelope-idle",
-            phase === "closed" ? "mt-10" : "mt-8",
+            "envelope-stage reference-envelope relative block h-auto w-full shrink-0 rounded-none p-0 hover:bg-transparent",
+            
+            phase === "closed" ? "mt-4" : "mt-16",
           )}
         >
           {/* 봉투 안쪽 */}
@@ -78,7 +65,8 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             <p className="mt-2 whitespace-nowrap text-[0.82rem] font-medium tracking-[0.08em] text-paper-foreground">
               이상진 <span className="mx-1">·</span> 최효정
             </p>
-            <div className="mt-7 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
+            <p className="mt-3 text-sm">To. {guestName.replace(/님$/, "")}님</p>
+            <div className="mt-4 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
               <p>2027.03.14 일요일 1:00 PM</p>
               <p>일산 웨스턴빌리프 웨딩홀(9F)</p>
             </div>
@@ -113,20 +101,12 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             className="envelope-finish pointer-events-none absolute inset-0 z-[15]"
             aria-hidden
           />
-          <div
-            className={cn(
-              "envelope-stitches pointer-events-none absolute inset-[4%]",
-              phase === "closed" ? "z-[16]" : "z-[8]",
-            )}
-            aria-hidden
-          />
-
           {/* 덮개 */}
           <svg
             viewBox="0 0 100 40"
             preserveAspectRatio="none"
             className={cn(
-              "envelope-flap pointer-events-none absolute inset-x-0 top-0 !h-[57%] !w-full",
+              "envelope-flap pointer-events-none absolute inset-x-0 top-0 !h-[68%] !w-full",
               phase === "closed"
                 ? "z-20"
                 : phase === "opening"
@@ -135,9 +115,9 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             )}
             aria-hidden
           >
-            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" />
+            <path d="M0 0 L100 0 Q100 6 96 10 L54 38 Q50 42 46 38 L4 10 Q0 6 0 0 Z" className="fill-envelope" />
             <path
-              d="M0 0 L50 40 L100 0"
+              d="M0 0 Q0 6 4 10 L46 38 Q50 42 54 38 L96 10 Q100 6 100 0"
               className="stroke-envelope-shade"
               strokeWidth="0.5"
               fill="none"
@@ -147,23 +127,22 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
           {/* 우표 */}
           <div
             className={cn(
-              "pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center transition-all duration-500",
+              "intro-stamp pointer-events-none absolute z-30 flex flex-col items-center transition-all duration-500",
               phase === "closed" ? "opacity-100" : "scale-110 opacity-0",
             )}
-            style={{ top: "18%" }}
             aria-hidden
           >
-            <span className="mb-2 text-[0.6rem] tracking-[0.15em] text-paper-foreground/70">TAP TO ENTER</span>
-            <span className="stamp-edge block h-[92px] w-[72px] p-[6px] drop-shadow-md">
+            <span className="mb-2 text-[0.6rem] text-paper-foreground/80">TAP TO ENTER</span>
+            <span className="stamp-edge block aspect-[4/5] w-full p-[5px] drop-shadow-md">
               <img src={STAMP_PHOTO} alt="" className="size-full object-cover" />
             </span>
           </div>
         </Button>
 
         {phase === "closed" && (
-          <div className="mt-8 space-y-2 text-center text-foreground/90">
-            <p className="text-base tracking-[0.3em]">2027.03.14 1:00 PM</p>
-            <p className="text-sm tracking-[0.25em]">WESTERN BELIF WEDDING 9F</p>
+          <div className="intro-footer mt-6 space-y-2 text-center">
+            <p className="text-base">2027.03.14 1:00 PM</p>
+            <p className="text-sm">WESTERN BELIF WEDDING 9F</p>
           </div>
         )}
 
