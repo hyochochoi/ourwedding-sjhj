@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ const STAMP_PHOTO = WEDDING_PHOTOS[1]?.src ?? WEDDING_PHOTOS[0]?.src ?? "";
 type Phase = "closed" | "opening" | "rising" | "open";
 
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
+  const textureId = useId();
   const [phase, setPhase] = useState<Phase>("closed");
   const [showRsvp, setShowRsvp] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,7 +36,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
     <div className="stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground">
       <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col items-center justify-center py-12">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
-          <h1 className="intro-heading text-center">I N V I T A T I O N</h1>
+          <h1 className="intro-heading text-center">INVITATION</h1>
         </div>
 
         <Button
@@ -115,9 +116,18 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             )}
             aria-hidden
           >
-            <path d="M0 0 L100 0 Q100 6 96 10 L54 38 Q50 42 46 38 L4 10 Q0 6 0 0 Z" className="fill-envelope" />
+            <defs>
+              <filter id={textureId} x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="3" stitchTiles="stitch" />
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer><feFuncA type="linear" slope="0.22" /></feComponentTransfer>
+                <feBlend in="SourceGraphic" mode="multiply" />
+                <feComposite in2="SourceGraphic" operator="in" />
+              </filter>
+            </defs>
+            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" filter={`url(#${textureId})`} />
             <path
-              d="M0 0 Q0 6 4 10 L46 38 Q50 42 54 38 L96 10 Q100 6 100 0"
+              d="M0 0 L50 40 L100 0"
               className="stroke-envelope-shade"
               strokeWidth="0.5"
               fill="none"

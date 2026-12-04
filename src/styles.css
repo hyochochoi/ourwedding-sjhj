@@ -717,7 +717,7 @@ body {
   --intro-gold: oklch(0.70 0.09 83);
   --intro-light: oklch(0.99 0.01 30);
   --intro-shadow: 0 8px 15px color-mix(in oklab, var(--intro-fold) 23%, transparent);
-  --intro-fibers: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23806060' opacity='.16' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  --intro-fibers: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23806060' opacity='.38' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
 .stationery-intro {
   --envelope: var(--intro-envelope);
@@ -725,19 +725,110 @@ body {
   --envelope-shadow: var(--intro-shadow);
   background-color: var(--intro-background);
   background-image:
-    radial-gradient(ellipse 1.2px 2px at 12% 20%, var(--intro-gold) 65%, transparent 95%),
-    radial-gradient(ellipse 1.8px 1px at 72% 68%, var(--intro-gold) 65%, transparent 95%),
-    radial-gradient(ellipse 1px 1.4px at 43% 45%, var(--intro-gold) 65%, transparent 95%),
-    radial-gradient(ellipse 1px 2px at 83% 16%, var(--intro-gold) 65%, transparent 95%),
+    radial-gradient(ellipse 0.50px 1.42px at 20.25% 11.92%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.16px 1.18px at 23.95% 21.35%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.63px 0.92px at 63.12% 18.56%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.81px 0.87px at 3.74% 24.32%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.12px 1.34px at 35.21% 81.08%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.97px 1.84px at 22.12% 34.15%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.56px 1.17px at 62.82% 15.54%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.66px 1.30px at 61.47% 53.12%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.07px 1.48px at 5.33% 9.45%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.60px 1.01px at 48.33% 11.96%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.91px 1.37px at 62.25% 40.14%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.56px 0.90px at 82.53% 28.37%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.03px 0.99px at 20.47% 2.16%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.58px 1.75px at 33.72% 1.62%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.90px 1.12px at 64.95% 26.99%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.92px 1.18px at 25.43% 76.58%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.88px 0.82px at 30.11% 1.42%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.96px 1.06px at 84.14% 95.39%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.36px 0.91px at 9.23% 24.54%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.51px 1.23px at 58.87% 25.58%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.89px 1.26px at 62.79% 41.43%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.49px 0.63px at 20.99% 65.97%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.42px 0.86px at 10.21% 94.98%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.16px 0.89px at 55.42% 37.27%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.54px 0.84px at 85.76% 80.80%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.18px 1.05px at 79.03% 7.01%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.48px 1.63px at 57.68% 95.63%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.36px 1.87px at 82.02% 54.26%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.79px 1.55px at 48.87% 45.75%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.10px 1.15px at 98.87% 25.25%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.56px 1.66px at 73.17% 32.45%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.38px 1.31px at 53.29% 50.60%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.57px 1.58px at 33.47% 30.94%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.17px 1.69px at 13.94% 11.33%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.31px 1.06px at 21.80% 96.09%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.61px 1.12px at 86.40% 71.32%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.53px 1.55px at 22.93% 22.07%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.83px 0.88px at 64.83% 54.65%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.56px 0.70px at 46.21% 52.22%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.97px 1.51px at 5.58% 30.55%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.78px 1.81px at 2.49% 67.79%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.31px 1.73px at 87.37% 83.67%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.57px 1.70px at 84.15% 74.53%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.07px 1.15px at 30.30% 51.85%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.58px 0.65px at 70.23% 87.83%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.40px 0.88px at 15.85% 24.10%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.04px 0.77px at 28.03% 13.89%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.94px 0.85px at 39.52% 1.98%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.56px 0.62px at 96.97% 40.87%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.75px 1.49px at 94.41% 67.78%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.54px 1.27px at 21.12% 66.15%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.57px 1.62px at 65.23% 40.82%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.06px 1.27px at 28.42% 9.10%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.94px 0.73px at 38.91% 97.59%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.85px 0.82px at 3.69% 82.15%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.80px 0.60px at 94.14% 83.30%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.34px 1.40px at 86.08% 4.45%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.35px 0.99px at 39.87% 58.17%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.62px 1.77px at 65.88% 93.83%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.49px 1.04px at 63.44% 22.75%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.59px 0.74px at 7.03% 58.70%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.95px 1.60px at 68.58% 4.24%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.73px 1.70px at 17.59% 57.75%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.02px 0.63px at 85.23% 24.76%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.55px 1.13px at 41.97% 36.50%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.85px 1.38px at 6.50% 98.97%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.33px 0.65px at 54.16% 46.68%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.26px 1.89px at 22.11% 88.69%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.17px 0.62px at 39.46% 16.19%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.60px 0.98px at 86.20% 22.65%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.62px 0.74px at 73.99% 77.81%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.67px 1.07px at 88.19% 82.72%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.87px 1.49px at 48.46% 57.03%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.00px 0.89px at 22.83% 87.68%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.46px 1.85px at 16.71% 1.64%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.51px 1.40px at 17.19% 41.00%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.44px 1.14px at 85.30% 3.10%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.80px 1.67px at 58.20% 88.29%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.60px 1.75px at 27.64% 15.92%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.07px 1.55px at 95.39% 45.41%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.34px 0.95px at 80.12% 76.70%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.51px 1.67px at 81.31% 16.56%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.70px 1.28px at 11.42% 63.95%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.56px 1.57px at 22.50% 50.59%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.50px 1.77px at 35.22% 84.50%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.88px 0.80px at 8.84% 55.25%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.41px 0.73px at 67.12% 38.56%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.08px 1.85px at 26.17% 40.31%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.58px 1.63px at 49.97% 30.26%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.66px 0.68px at 9.45% 87.21%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.56px 1.48px at 91.74% 58.34%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.73px 0.60px at 82.78% 8.89%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.17px 1.30px at 89.86% 23.19%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 1.50px 0.83px at 4.81% 85.05%, var(--intro-gold) 55%, transparent 95%),
+    radial-gradient(ellipse 0.82px 1.82px at 75.26% 96.33%, var(--intro-gold) 55%, transparent 95%),
     var(--intro-fibers);
-  background-size: 89px 123px, 137px 97px, 173px 159px, 211px 193px, 160px 160px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 140px 140px;
 }
 .intro-heading {
   color: var(--intro-ink);
   font-family: "NanumSquare", sans-serif;
   font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: 0.24em;
 }
 .reference-envelope {
   aspect-ratio: 1.42;
@@ -745,15 +836,16 @@ body {
 }
 .reference-envelope .envelope-finish {
   background-image: var(--intro-fibers);
-  opacity: .6;
+  opacity: .85;
   mix-blend-mode: multiply;
 }
 .reference-envelope .envelope-flap {
-  filter: drop-shadow(0 2px 1.5px var(--intro-fold));
+  filter: drop-shadow(0 3px 2px var(--intro-fold));
 }
 .reference-envelope .envelope-front > path:nth-child(n+4) {
-  stroke: color-mix(in oklab, var(--intro-light) 55%, var(--intro-envelope));
-  stroke-width: .25;
+  stroke: var(--intro-fold);
+  stroke-width: .5;
+  filter: drop-shadow(0 1px 1px var(--intro-fold));
 }
 .intro-stamp {
   top: 39%;
@@ -762,7 +854,11 @@ body {
 }
 .intro-footer {
   color: var(--intro-ink);
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: .14em;
 }
+.intro-footer p { line-height: 1.7; }
 .intro-footer p:first-child { word-spacing: .22em; }
 @media (max-height: 650px) {
   .stationery-intro > div { padding-block: 32px; }
