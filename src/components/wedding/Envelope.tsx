@@ -36,7 +36,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
     <div className="stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground">
       <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col items-center justify-center py-12">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
-          <h1 className="intro-heading text-center">INVITATION</h1>
+          <h1 className="intro-heading text-center">I N V I T A T I O N</h1>
         </div>
 
         <Button
@@ -51,7 +51,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
           )}
         >
           {/* 봉투 안쪽 */}
-          <div className="envelope-back absolute inset-0 bg-envelope-shade" />
+          <div className="envelope-back absolute inset-0 bg-envelope" />
 
           {/* 카드 */}
           <div
