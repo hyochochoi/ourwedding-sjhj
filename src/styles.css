@@ -711,7 +711,7 @@ body {
 /* Reference stationery: scoped to the opening screen. */
 :root {
   --intro-background: oklch(0.93 0.028 15);
-  --intro-envelope: oklch(0.87 0.042 13);
+  --intro-envelope: oklch(0.97 0.021 15);
   --intro-fold: oklch(0.73 0.06 13);
   --intro-ink: oklch(0.43 0.035 12);
   --intro-gold: oklch(0.70 0.09 83);
@@ -1060,11 +1060,22 @@ body {
   mix-blend-mode: multiply;
 }
 .reference-envelope .envelope-flap {
+  background-image: none;
   filter: drop-shadow(0 2px 2.5px var(--intro-fold-shadow));
 }
-.intro-flap-fibers {
+.reference-envelope .envelope-back {
+  background-image: none;
+}
+.intro-flap-paper {
+  background-color: var(--envelope);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.intro-flap-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: var(--intro-fibers);
-  background-size: 100px 100px;
+  background-size: 360px 360px;
   mix-blend-mode: multiply;
 }
 .reference-envelope .envelope-front .intro-fold-highlight {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,6 @@ const STAMP_PHOTO = WEDDING_PHOTOS[1]?.src ?? WEDDING_PHOTOS[0]?.src ?? "";
 type Phase = "closed" | "opening" | "rising" | "open";
 
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
-  const textureId = useId();
   const [phase, setPhase] = useState<Phase>("closed");
   const [showRsvp, setShowRsvp] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,9 +101,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             aria-hidden
           />
           {/* 덮개 */}
-          <svg
-            viewBox="0 0 100 40"
-            preserveAspectRatio="none"
+          <div
             className={cn(
               "envelope-flap pointer-events-none absolute inset-x-0 top-0 !h-[68%] !w-full",
               phase === "closed"
@@ -115,23 +112,17 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             )}
             aria-hidden
           >
-            <defs>
-              <clipPath id={textureId}>
-                <path d="M0 0 L100 0 L50 40 Z" />
-              </clipPath>
-            </defs>
-            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" />
-            <foreignObject x="0" y="0" width="100" height="40" clipPath={`url(#${textureId})`}>
-              <div className="intro-flap-fibers size-full" />
-            </foreignObject>
-            <path
-              d="M0 0 L50 40 L100 0"
-              className="intro-flap-crease"
-              strokeWidth="0.65"
-              fill="none"
-            />
-            <path d="M0 0.15 H100" className="intro-paper-edge" strokeWidth="0.3" fill="none" />
-          </svg>
+            <div className="intro-flap-paper absolute inset-0" />
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 !size-full">
+              <path
+                d="M0 0 L50 40 L100 0"
+                className="intro-flap-crease"
+                strokeWidth="0.65"
+                fill="none"
+              />
+              <path d="M0 0.15 H100" className="intro-paper-edge" strokeWidth="0.3" fill="none" />
+            </svg>
+          </div>
 
           {/* 우표 */}
           <div
