@@ -85,16 +85,15 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             <path d="M0 70 L50 34 L100 70 Z" className="fill-envelope" />
             <path
               d="M0 70 L50 34 L100 70"
-              className="stroke-envelope-shade"
-              strokeWidth="0.65"
+              className="intro-fold-highlight"
+              strokeWidth="0.34"
               fill="none"
             />
             <path
-              d="M0 0 L42 37 M100 0 L58 37"
-              className="stroke-envelope-shade"
-              strokeWidth="0.45"
+              d="M0.2 0.2 L0.2 69.8 L99.8 69.8 L99.8 0.2"
+              className="intro-paper-edge"
+              strokeWidth="0.2"
               fill="none"
-              opacity="0.75"
             />
           </svg>
 
@@ -117,21 +116,21 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             aria-hidden
           >
             <defs>
-              <filter id={textureId} x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="3" stitchTiles="stitch" />
-                <feColorMatrix type="saturate" values="0" />
-                <feComponentTransfer><feFuncA type="linear" slope="0.22" /></feComponentTransfer>
-                <feBlend in="SourceGraphic" mode="multiply" />
-                <feComposite in2="SourceGraphic" operator="in" />
-              </filter>
+              <clipPath id={textureId}>
+                <path d="M0 0 L100 0 L50 40 Z" />
+              </clipPath>
             </defs>
-            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" filter={`url(#${textureId})`} />
+            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" />
+            <foreignObject x="0" y="0" width="100" height="40" clipPath={`url(#${textureId})`}>
+              <div className="intro-flap-fibers size-full" />
+            </foreignObject>
             <path
               d="M0 0 L50 40 L100 0"
-              className="stroke-envelope-shade"
-              strokeWidth="0.5"
+              className="intro-flap-crease"
+              strokeWidth="0.65"
               fill="none"
             />
+            <path d="M0 0.15 H100" className="intro-paper-edge" strokeWidth="0.3" fill="none" />
           </svg>
 
           {/* 우표 */}
