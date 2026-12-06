@@ -711,7 +711,7 @@ body {
 /* Reference stationery: scoped to the opening screen. */
 :root {
   --intro-background: #f0dcdf;
-  --intro-envelope: oklch(0.97 0.021 15);
+  --intro-envelope: #F3EBD8;
   --intro-fold: oklch(0.73 0.06 13);
   --intro-ink: oklch(0.43 0.035 12);
   --intro-gold: oklch(0.70 0.09 83);
