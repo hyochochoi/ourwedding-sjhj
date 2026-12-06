@@ -8,9 +8,27 @@ const STAMP_PHOTO = WEDDING_PHOTOS[1]?.src ?? WEDDING_PHOTOS[0]?.src ?? "";
 
 type Phase = "closed" | "opening" | "rising" | "open";
 
+const SHIMMER_FLAKES = [
+  { top: "8%", left: "14%", size: 5, delay: "0s" },
+  { top: "17%", left: "78%", size: 4, delay: "1.2s" },
+  { top: "27%", left: "40%", size: 3, delay: "2.6s" },
+  { top: "72%", left: "12%", size: 5, delay: "0.7s" },
+  { top: "80%", left: "66%", size: 4, delay: "3.1s" },
+  { top: "90%", left: "34%", size: 3, delay: "1.9s" },
+  { top: "64%", left: "88%", size: 4, delay: "3.8s" },
+  { top: "4%", left: "56%", size: 3, delay: "2.2s" },
+];
+
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [showRsvp, setShowRsvp] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+
+  function close() {
+    if (leaving) return;
+    setLeaving(true);
+    timer.current = setTimeout(onClose, 600);
+  }
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -22,6 +40,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
 
   function open() {
     if (phase !== "closed") return;
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(15);
     setPhase("opening");
     timer.current = setTimeout(() => {
       setPhase("rising");
@@ -32,7 +51,20 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
   const lifted = phase === "rising" || phase === "open";
 
   return (
-    <div className="stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground">
+    <div
+      className={cn(
+        "stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground",
+        leaving && "intro-leaving",
+      )}
+    >
+      {SHIMMER_FLAKES.map((f) => (
+        <span
+          key={f.top + f.left}
+          className="intro-shimmer"
+          style={{ top: f.top, left: f.left, width: f.size, height: f.size, animationDelay: f.delay }}
+          aria-hidden
+        />
+      ))}
       <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col items-center justify-center py-12">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
           <h1 className="intro-heading text-center">I N V I T A T I O N</h1>
@@ -133,7 +165,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             aria-hidden
           >
             <span className="mb-2 text-[0.6rem] text-paper-foreground/80">TAP TO ENTER</span>
-            <span className="stamp-edge block aspect-[4/5] w-full p-[5px] drop-shadow-md">
+            <span className="intro-stamp-pulse stamp-edge block aspect-[4/5] w-full p-[5px] drop-shadow-md">
               <img src={STAMP_PHOTO} alt="" className="size-full object-cover" />
             </span>
           </div>
@@ -152,7 +184,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
               {showRsvp ? (
                 <div className="soft-card p-4">
                   <RsvpForm
-                    onDone={onClose}
+                    onDone={close}
                     onCancel={() => setShowRsvp(false)}
                     defaultName={guestName === "소중한 분" ? "" : guestName}
                   />
@@ -162,7 +194,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
                   <Button className="w-full rounded-full" onClick={() => setShowRsvp(true)}>
                     참석 여부 알려주기
                   </Button>
-                  <Button variant="secondary" className="w-full rounded-full" onClick={onClose}>
+                  <Button variant="secondary" className="w-full rounded-full" onClick={close}>
                     청첩장 열어보기
                   </Button>
                 </>
