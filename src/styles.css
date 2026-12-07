@@ -849,3 +849,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .intro-stamp-pulse, .intro-shimmer { animation: none; }
 }
+
+/* The restored opening screen keeps its historical styling isolated. */
+.classic-intro {
+  --classic-wax-light: #ffffff;
+  --classic-wax-mid: #f4f1ea;
+  --classic-wax-dark: #d6d0c4;
+  --classic-wax-edge: #b8b1a5;
+}
+.classic-intro .classic-seal { top: 14%; }
+.classic-intro .letter-rise-now { animation-name: classic-letter-rise; }
+@keyframes classic-letter-rise {
+  0% { opacity: .82; transform: translateY(2%) scale(.97); }
+  72% { opacity: 1; transform: translateY(-53%) scale(1.015); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}

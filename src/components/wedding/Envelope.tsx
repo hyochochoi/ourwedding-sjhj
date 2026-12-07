@@ -2,33 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { cn } from "@/lib/utils";
-import { WEDDING_PHOTOS } from "@/lib/wedding-photos";
-
-const STAMP_PHOTO = WEDDING_PHOTOS[1]?.src ?? WEDDING_PHOTOS[0]?.src ?? "";
 
 type Phase = "closed" | "opening" | "rising" | "open";
-
-const SHIMMER_FLAKES = [
-  { top: "8%", left: "14%", size: 5, delay: "0s" },
-  { top: "17%", left: "78%", size: 4, delay: "1.2s" },
-  { top: "27%", left: "40%", size: 3, delay: "2.6s" },
-  { top: "72%", left: "12%", size: 5, delay: "0.7s" },
-  { top: "80%", left: "66%", size: 4, delay: "3.1s" },
-  { top: "90%", left: "34%", size: 3, delay: "1.9s" },
-  { top: "64%", left: "88%", size: 4, delay: "3.8s" },
-  { top: "4%", left: "56%", size: 3, delay: "2.2s" },
-];
 
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [showRsvp, setShowRsvp] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-
-  function close() {
-    if (leaving) return;
-    setLeaving(true);
-    timer.current = setTimeout(onClose, 600);
-  }
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -40,7 +19,6 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
 
   function open() {
     if (phase !== "closed") return;
-    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(15);
     setPhase("opening");
     timer.current = setTimeout(() => {
       setPhase("rising");
@@ -51,23 +29,16 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
   const lifted = phase === "rising" || phase === "open";
 
   return (
-    <div
-      className={cn(
-        "stationery-intro fixed inset-0 z-50 overflow-y-auto px-[18px] text-foreground",
-        leaving && "intro-leaving",
-      )}
-    >
-      {SHIMMER_FLAKES.map((f) => (
-        <span
-          key={f.top + f.left}
-          className="intro-shimmer"
-          style={{ top: f.top, left: f.left, width: f.size, height: f.size, animationDelay: f.delay }}
-          aria-hidden
-        />
-      ))}
-      <div className="mx-auto flex min-h-full w-full max-w-[440px] flex-col items-center justify-center py-12">
+    <div className="classic-intro cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground">
+      <div className="mx-auto flex min-h-full max-w-[320px] flex-col items-center justify-center py-10">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
-          <h1 className="intro-heading text-center">I N V I T A T I O N</h1>
+          <h1 className="flex flex-col font-cover text-[4.0rem] leading-[0.8] text-primary">
+            <span>Wedding</span>
+            <span>Invitation</span>
+          </h1>
+          <p className="mt-4 text-center text-base font-medium leading-relaxed text-foreground/90">
+            {guestName === "소중한 분" ? "소중한 날, 당신을 초대합니다." : `To. ${guestName}`}
+          </p>
         </div>
 
         <Button
@@ -76,13 +47,13 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
           onClick={open}
           aria-label="봉투 열기"
           className={cn(
-            "envelope-stage reference-envelope relative block h-auto w-full shrink-0 rounded-none p-0 hover:bg-transparent",
-            
-            phase === "closed" ? "mt-4" : "mt-16",
+            "envelope-stage relative block h-[210px] w-full shrink-0 rounded-none p-0 hover:bg-transparent",
+            phase === "closed" && "envelope-idle",
+            phase === "closed" ? "mt-10" : "mt-8",
           )}
         >
           {/* 봉투 안쪽 */}
-          <div className="envelope-back absolute inset-0 bg-envelope" />
+          <div className="envelope-back absolute inset-0 bg-envelope-shade" />
 
           {/* 카드 */}
           <div
@@ -97,9 +68,8 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             <p className="mt-2 whitespace-nowrap text-[0.82rem] font-medium tracking-[0.08em] text-paper-foreground">
               이상진 <span className="mx-1">·</span> 최효정
             </p>
-            <p className="mt-3 text-sm">To. {guestName.replace(/님$/, "")}님</p>
-            <div className="mt-4 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
-              <p>2027.03.14 일요일 1:00 PM</p>
+            <div className="mt-7 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
+              <p>2027.03.14 일요일 오후 1시</p>
               <p>일산 웨스턴빌리프 웨딩홀(9F)</p>
             </div>
           </div>
@@ -116,15 +86,16 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             <path d="M0 70 L50 34 L100 70 Z" className="fill-envelope" />
             <path
               d="M0 70 L50 34 L100 70"
-              className="intro-fold-highlight"
-              strokeWidth="0.34"
+              className="stroke-envelope-shade"
+              strokeWidth="0.65"
               fill="none"
             />
             <path
-              d="M0.2 0.2 L0.2 69.8 L99.8 69.8 L99.8 0.2"
-              className="intro-paper-edge"
-              strokeWidth="0.2"
+              d="M0 0 L42 37 M100 0 L58 37"
+              className="stroke-envelope-shade"
+              strokeWidth="0.45"
               fill="none"
+              opacity="0.75"
             />
           </svg>
 
@@ -132,10 +103,20 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             className="envelope-finish pointer-events-none absolute inset-0 z-[15]"
             aria-hidden
           />
-          {/* 덮개 */}
           <div
             className={cn(
-              "envelope-flap pointer-events-none absolute inset-x-0 top-0 !h-[68%] !w-full",
+              "envelope-stitches pointer-events-none absolute inset-[4%]",
+              phase === "closed" ? "z-[16]" : "z-[8]",
+            )}
+            aria-hidden
+          />
+
+          {/* 덮개 */}
+          <svg
+            viewBox="0 0 100 40"
+            preserveAspectRatio="none"
+            className={cn(
+              "envelope-flap pointer-events-none absolute inset-x-0 top-0 !h-[57%] !w-full",
               phase === "closed"
                 ? "z-20"
                 : phase === "opening"
@@ -144,38 +125,75 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             )}
             aria-hidden
           >
-            <div className="intro-flap-paper absolute inset-0" />
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 !size-full">
-              <path
-                d="M0 0 L50 40 L100 0"
-                className="intro-flap-crease"
-                strokeWidth="0.65"
-                fill="none"
-              />
-              <path d="M0 0.15 H100" className="intro-paper-edge" strokeWidth="0.3" fill="none" />
-            </svg>
-          </div>
+            <path d="M0 0 L100 0 L50 40 Z" className="fill-envelope" />
+            <path
+              d="M0 0 L50 40 L100 0"
+              className="stroke-envelope-shade"
+              strokeWidth="0.5"
+              fill="none"
+            />
+          </svg>
 
-          {/* 우표 */}
+          {/* 실링 왁스 */}
           <div
             className={cn(
-              "intro-stamp pointer-events-none absolute z-30 flex flex-col items-center transition-all duration-500",
+              "classic-seal pointer-events-none absolute inset-0 z-30 flex items-center justify-center transition-all duration-500",
               phase === "closed" ? "opacity-100" : "scale-110 opacity-0",
             )}
+
             aria-hidden
           >
-            <span className="mb-2 text-[0.6rem] text-paper-foreground/80">TAP TO ENTER</span>
-            <span className="intro-stamp-pulse stamp-edge block aspect-[4/5] w-full p-[5px] drop-shadow-md">
-              <img src={STAMP_PHOTO} alt="" className="size-full object-cover" />
-            </span>
+            <svg viewBox="0 0 100 100" className="!size-[45px] shrink-0 drop-shadow-md">
+              <defs>
+                <radialGradient id="wax-body" cx="30%" cy="24%" r="82%">
+                  <stop offset="0%" stopColor={"var(--classic-wax-light)"} />
+                  <stop offset="48%" stopColor={"var(--classic-wax-mid)"} />
+                  <stop offset="100%" stopColor={"var(--classic-wax-dark)"} />
+                </radialGradient>
+                <radialGradient id="wax-gloss" cx="28%" cy="20%" r="70%">
+                  <stop offset="0%" stopColor="var(--classic-wax-light)" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="var(--classic-wax-light)" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle
+                cx="50"
+                cy="50"
+                r="44"
+                fill="url(#wax-body)"
+                stroke={"var(--classic-wax-edge)"}
+                strokeWidth="1"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r="38.5"
+                fill="none"
+                stroke="var(--classic-wax-light)"
+                strokeOpacity="0.72"
+                strokeWidth="0.8"
+              />
+              <circle cx="50" cy="50" r="34" fill="url(#wax-gloss)" />
+              <text
+                x="50"
+                y="57"
+                textAnchor="middle"
+                fontFamily="Georgia, serif"
+                fontSize="20"
+                letterSpacing="1"
+                fill="var(--classic-wax-light)"
+                opacity="0.92"
+              >
+                S · H
+              </text>
+            </svg>
           </div>
         </Button>
 
         {phase === "closed" && (
-          <div className="intro-footer mt-6 space-y-2 text-center">
-            <p className="text-base">2027.03.14 1:00 PM</p>
-            <p className="text-sm">WESTERN BELIF WEDDING 9F</p>
-          </div>
+          <p className="envelope-open-hint mt-8 text-[13px] text-foreground/70">
+            탭해서 열어보세요
+          </p>
         )}
 
         {phase === "open" && (
@@ -184,7 +202,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
               {showRsvp ? (
                 <div className="soft-card p-4">
                   <RsvpForm
-                    onDone={close}
+                    onDone={onClose}
                     onCancel={() => setShowRsvp(false)}
                     defaultName={guestName === "소중한 분" ? "" : guestName}
                   />
@@ -194,7 +212,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
                   <Button className="w-full rounded-full" onClick={() => setShowRsvp(true)}>
                     참석 여부 알려주기
                   </Button>
-                  <Button variant="secondary" className="w-full rounded-full" onClick={close}>
+                  <Button variant="secondary" className="w-full rounded-full" onClick={onClose}>
                     청첩장 열어보기
                   </Button>
                 </>
