@@ -1,4 +1,6 @@
-export const COVER_PHOTO = "/wedding-cover.jpg";
+import heroPhoto from "@/assets/wedding-hero-portrait.jpeg.asset.json";
+
+export const COVER_PHOTO = heroPhoto.url;
 export const SHARE_PHOTO_URL = "https://ourwedding-sjhj.lovable.app/og-wedding.jpg";
 const weddingPhotoNumbers = [1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 20, 19, 18, 21, 22];
 const highResolutionPhotoUrls: Record<number, string> = {

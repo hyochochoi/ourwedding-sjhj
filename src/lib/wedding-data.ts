@@ -8,8 +8,8 @@ export const WEDDING = {
   hall: "9층 그랜드홀",
   address: "경기도 고양시 일산동구 정발산로 24 웨스턴타워 3차 9층",
   addressShort: "정발산로 24 웨스턴타워 3차 9층",
-  lat: 37.6584,
-  lng: 126.7747,
+  lat: 37.65478,
+  lng: 126.77264,
 } as const;
 
 export type Contact = {

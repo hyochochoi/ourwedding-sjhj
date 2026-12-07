@@ -3,17 +3,16 @@ import { toast } from "sonner";
 import { Section } from "@/components/wedding/Section";
 import { Button } from "@/components/ui/button";
 import { WEDDING } from "@/lib/wedding-data";
+import { TMAP_APP_LINK, tmapStoreLink } from "@/lib/map-links";
 import { KakaoMap } from "@/components/wedding/KakaoMap";
+import parkingGuide from "@/assets/parking-guide.jpeg.asset.json";
 
 const q = encodeURIComponent(WEDDING.address);
+const venueName = encodeURIComponent(WEDDING.venue);
 
 const MAP_LINKS = [
   { label: "네이버지도", href: `https://map.naver.com/p/search/${q}` },
-  { label: "카카오맵", href: `https://map.kakao.com/link/to/${q},${WEDDING.lat},${WEDDING.lng}` },
-  {
-    label: "TMAP",
-    href: `https://tmap.life/route?goalname=${q}&goalx=${WEDDING.lng}&goaly=${WEDDING.lat}`,
-  },
+  { label: "카카오맵", href: `https://map.kakao.com/link/to/${venueName},${WEDDING.lat},${WEDDING.lng}` },
 ];
 
 const DIRECTIONS = [
@@ -22,10 +21,10 @@ const DIRECTIONS = [
     Icon: TrainFront,
     items: [
       <>
-        <strong>🟠3호선 정발산역 1번 출구</strong> · 도보 10분
+        <strong>3호선 정발산역 1번 출구</strong> · 도보 10분
       </>,
       <>
-        <strong>🟠3호선 마두역 4번 출구</strong> · 도보 10분
+        <strong>3호선 마두역 4번 출구</strong> · 도보 10분
       </>,
     ],
   },
@@ -63,6 +62,22 @@ const DIRECTIONS = [
 ] as const;
 
 export function Location() {
+  function openTmap() {
+    const userAgent = navigator.userAgent;
+    if (!/Android|iPhone|iPad|iPod/i.test(userAgent)) {
+      toast.info("티맵 길찾기는 스마트폰의 티맵 앱에서 열 수 있어요.");
+      return;
+    }
+
+    const clearFallback = () => window.clearTimeout(fallbackTimer);
+    const fallbackTimer = window.setTimeout(() => {
+      document.removeEventListener("visibilitychange", clearFallback);
+      if (!document.hidden) window.location.href = tmapStoreLink(userAgent);
+    }, 1500);
+    document.addEventListener("visibilitychange", clearFallback, { once: true });
+    window.location.href = TMAP_APP_LINK;
+  }
+
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(WEDDING.address);
@@ -106,6 +121,17 @@ export function Location() {
             </a>
           </Button>
         ))}
+        <Button variant="secondary" className="rounded-full px-2 text-xs" asChild>
+          <a
+            href={TMAP_APP_LINK}
+            onClick={(event) => {
+              event.preventDefault();
+              openTmap();
+            }}
+          >
+            <MapPin className="size-3.5" /> TMAP
+          </a>
+        </Button>
       </div>
 
       <div className="mt-6 divide-y divide-border/90 border-y border-border/90">
@@ -127,6 +153,21 @@ export function Location() {
                   </li>
                 ))}
               </ul>
+              {label === "주차" && (
+                <figure className="mt-4">
+                  <img
+                    src={parkingGuide.url}
+                    alt={`B동 지하주차장에서 ${WEDDING.venue} 웨딩홀 9층 엘리베이터를 안내하는 표지`}
+                    width={1920}
+                    height={1441}
+                    loading="lazy"
+                    className="w-full rounded-xl border border-border/70 object-cover"
+                  />
+                  <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    사진 속 파란색 안내판을 따라 6·7호기 엘리베이터로 이동해 주세요.
+                  </figcaption>
+                </figure>
+              )}
             </div>
           </section>
         ))}

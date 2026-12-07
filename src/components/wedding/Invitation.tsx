@@ -40,12 +40,12 @@ export function Invitation() {
         <p className="whitespace-nowrap">
           {WEDDING.groom.father} · {WEDDING.groom.mother}
           <span className="text-xs">의 장남</span>{" "}
-          <strong className="font-bold">{WEDDING.groom.name.slice(1)}</strong>
+          <strong className="font-bold">{WEDDING.groom.name}</strong>
         </p>
         <p className="whitespace-nowrap">
           {WEDDING.bride.father} · {WEDDING.bride.mother}
           <span className="text-xs">의 장녀</span>{" "}
-          <strong className="font-bold">{WEDDING.bride.name.slice(1)}</strong>
+          <strong className="font-bold">{WEDDING.bride.name}</strong>
         </p>
       </div>
     </Section>

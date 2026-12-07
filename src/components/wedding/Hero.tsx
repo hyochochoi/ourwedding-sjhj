@@ -47,10 +47,10 @@ export function Hero() {
         <img
           src={COVER_PHOTO}
           alt="상진과 효정의 결혼 사진"
-          width={768}
-          height={1152}
+          width={1280}
+          height={1920}
           draggable={false}
-          className="hero-photo-frame aspect-square w-full bg-white object-cover object-[center_78%]"
+          className="hero-photo-frame aspect-square w-full bg-white object-cover object-[center_38%]"
         />
       </div>
 
