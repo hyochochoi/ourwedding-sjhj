@@ -17,3 +17,4 @@
 - Normal section order is centralized in day-mode; accounts and contacts reuse Accounts with separate section variants, and normal-mode photo upload stays under Contact to preserve the specified order without removing uploads.
 
 - Opening-screen variants scope their extra styling under `.stationery-intro` or `.classic-intro` so restoring an envelope never recolors or animates the invitation body.
+- Account grouping is presentation-only in the shared contact formatter; stored digits and clipboard contents stay unchanged to avoid payment-data regressions.

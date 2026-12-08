@@ -3,6 +3,7 @@ import { Check, Copy, MessageSquare, Phone } from "lucide-react";
 import { Section } from "@/components/wedding/Section";
 import { GuestPhotosButton } from "@/components/wedding/GuestPhotos";
 import { toast } from "sonner";
+import { formatAccountNumber } from "@/lib/contact-format";
 import type { ReactNode } from "react";
 import {
   Accordion,
@@ -45,7 +46,7 @@ function AccountRow({ account, contact }: { account: Account; contact?: Contact 
       <p className="text-[0.7rem] text-muted-foreground">{account.relation}</p>
       <p className="serif-title mt-0.5 text-sm">{account.name}</p>
       <p className="mt-1 text-xs text-foreground/85">
-        {account.number ? full : "계좌번호 준비 중입니다"}
+        {account.number ? `${account.bank} ${formatAccountNumber(account.bank, account.number)} ${account.name}` : "계좌번호 준비 중입니다"}
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">

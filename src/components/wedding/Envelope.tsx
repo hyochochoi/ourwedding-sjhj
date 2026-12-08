@@ -8,6 +8,7 @@ type Phase = "closed" | "opening" | "rising" | "open";
 export function Envelope({ guestName, onClose }: { guestName: string; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [showRsvp, setShowRsvp] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -28,8 +29,15 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
 
   const lifted = phase === "rising" || phase === "open";
 
+  function close() {
+    if (leaving) return;
+    setLeaving(true);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timer.current = setTimeout(onClose, reducedMotion ? 0 : 500);
+  }
+
   return (
-    <div className="classic-intro cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground">
+    <div className={cn("classic-intro cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground", leaving && "classic-intro-leaving")}>
       <div className="mx-auto flex min-h-full max-w-[320px] flex-col items-center justify-center py-10">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
           <h1 className="flex flex-col font-cover text-[4.0rem] leading-[0.8] text-primary">
@@ -202,7 +210,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
               {showRsvp ? (
                 <div className="soft-card p-4">
                   <RsvpForm
-                    onDone={onClose}
+                    onDone={close}
                     onCancel={() => setShowRsvp(false)}
                     defaultName={guestName === "소중한 분" ? "" : guestName}
                   />
@@ -212,7 +220,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
                   <Button className="w-full rounded-full" onClick={() => setShowRsvp(true)}>
                     참석 여부 알려주기
                   </Button>
-                  <Button variant="secondary" className="w-full rounded-full" onClick={onClose}>
+                  <Button variant="secondary" className="w-full rounded-full" onClick={close}>
                     청첩장 열어보기
                   </Button>
                 </>

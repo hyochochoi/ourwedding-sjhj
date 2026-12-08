@@ -1,11 +1,11 @@
 import { WEDDING } from "@/lib/wedding-data";
 import { COVER_PHOTO } from "@/lib/wedding-photos";
 
-function PaperClip({ className }: { className?: string }) {
+function PaperClip({ className, front = false }: { className?: string; front?: boolean }) {
   return (
     <svg viewBox="0 0 20 60" className={className} aria-hidden fill="none">
       <path
-        d="M6 16 V46 a4 4 0 0 0 8 0 V8 a6 6 0 0 0 -12 0 V50 a8 8 0 0 0 16 0 V14"
+        d={front ? "M6 16 V46 a4 4 0 0 0 8 0 V8 a6 6 0 0 0 -12 0" : "M2 8 V50 a8 8 0 0 0 16 0 V14"}
         className="stroke-clip"
         strokeWidth="1.6"
         strokeLinecap="round"
@@ -14,9 +14,9 @@ function PaperClip({ className }: { className?: string }) {
   );
 }
 
-export function Hero() {
+export function Hero({ entering = false }: { entering?: boolean }) {
   return (
-    <section className="hero-invitation relative isolate min-h-[min(100svh,900px)] w-full overflow-hidden text-center">
+    <section className={`hero-invitation relative isolate min-h-[min(100svh,900px)] w-full overflow-hidden text-center${entering ? " hero-entering" : ""}`}>
       <div className="hero-name-label absolute inset-x-5 top-[0.5%] z-20 flex justify-between text-[0.82rem] font-bold tracking-[0.16em]">
         <span>SANGJIN</span>
         <span>HYOJEONG</span>
@@ -27,6 +27,7 @@ export function Hero() {
         <span>Day</span>
       </h1>
 
+      <div className="hero-keepsake absolute inset-0">
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
@@ -42,16 +43,17 @@ export function Hero() {
         <use href="#hero-heart-shape" className="hero-heart-paper" />
       </svg>
 
-      <div className="hero-photo absolute left-1/2 top-[40%] z-10 w-[min(60%,260px)] -translate-x-1/2">
-        <PaperClip className="absolute -top-[14%] left-[68%] z-10 h-[22%] w-[8%] rotate-[6deg]" />
+      <div className="hero-photo absolute left-1/2 top-[39%] z-10 w-[min(60%,260px)] -translate-x-1/2 -rotate-[1.5deg]">
+        <PaperClip className="hero-clip-back absolute -top-[15%] left-[68%] z-0 h-[30%] w-[9%] rotate-[6deg]" />
         <img
           src={COVER_PHOTO}
           alt="상진과 효정의 결혼 사진"
           width={1280}
           height={1920}
           draggable={false}
-          className="hero-photo-frame aspect-square w-full bg-white object-cover object-[center_38%]"
+          className="hero-photo-frame relative z-1 aspect-square w-full border-[5px] border-paper bg-paper object-cover object-[center_38%]"
         />
+        <PaperClip front className="hero-clip-front absolute -top-[15%] left-[68%] z-10 h-[30%] w-[9%] rotate-[6deg]" />
       </div>
 
       <div className="hero-caption absolute inset-x-0 top-[78%] z-10 px-4">
@@ -62,6 +64,7 @@ export function Hero() {
         <p className="mt-1 text-xs">
           {WEDDING.venue} {WEDDING.hall}
         </p>
+      </div>
       </div>
     </section>
   );

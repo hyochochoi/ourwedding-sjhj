@@ -48,7 +48,6 @@ export function DateSection() {
             );
           })}
         </div>
-        <p className="mt-4 text-center text-sm text-muted-foreground">{WEDDING.dateLabel}</p>
       </div>
 
       <div className="mt-5 text-center">

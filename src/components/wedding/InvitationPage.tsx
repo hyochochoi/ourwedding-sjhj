@@ -41,7 +41,7 @@ export function InvitationPage({ guestName }: { guestName?: string | null }) {
     <div className="dotted-bg mx-auto min-h-screen w-full max-w-[480px] overflow-x-clip shadow-[0_0_60px_rgba(0,0,0,0.45)]">
       {envelopeOpen && <Envelope guestName={displayName} onClose={() => setEnvelopeOpen(false)} />}
       {!envelopeOpen && mode !== "normal" && <WeddingDayPopup />}
-      <Hero />
+      <Hero entering={!envelopeOpen} />
       <StarDivider />
       {orderSections(mode).map((id, i) => (
         <Fragment key={id}>

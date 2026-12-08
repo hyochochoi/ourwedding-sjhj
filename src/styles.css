@@ -173,6 +173,7 @@
   --envelope-shade: #d3a3a3;
   --cream: #fbf3f1;
   --hero-heart-paper: color-mix(in oklab, var(--cream) 84%, var(--primary));
+  --hero-clip-shadow: 1px 2px 1px color-mix(in oklab, var(--foreground) 28%, transparent);
   --invitation-paper: #fffaf9;
   --tape-blush: rgb(240 207 203 / 88%);
   --tape-cream: rgb(251 243 241 / 90%);
@@ -470,6 +471,17 @@ body {
 }
 .hero-photo {
   box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+}
+.hero-keepsake { animation: hero-keepsake-float 6s ease-in-out infinite; }
+.hero-clip-front { filter: drop-shadow(var(--hero-clip-shadow)); }
+.hero-entering { animation: hero-arrive 700ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes hero-keepsake-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .hero-caption {
   color: var(--paper-foreground);
@@ -858,6 +870,16 @@ body {
   --classic-wax-edge: #b8b1a5;
 }
 .classic-intro .classic-seal { top: 14%; }
+.classic-intro.classic-intro-leaving {
+  pointer-events: none;
+  animation: classic-intro-depart 500ms ease-in-out both;
+}
+@keyframes classic-intro-depart {
+  to { opacity: 0; transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-keepsake, .hero-entering, .classic-intro.classic-intro-leaving { animation: none; }
+}
 .classic-intro .letter-rise-now { animation-name: classic-letter-rise; }
 @keyframes classic-letter-rise {
   0% { opacity: .82; transform: translateY(2%) scale(.97); }

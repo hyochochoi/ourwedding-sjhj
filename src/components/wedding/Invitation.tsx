@@ -36,15 +36,19 @@ export function Invitation() {
         </div>
       </div>
 
-      <div className="mx-[-0.5rem] mt-10 space-y-1 text-center text-[0.95rem] text-foreground/80">
-        <p className="whitespace-nowrap">
+      <div className="mt-10 space-y-3 text-center text-[0.95rem] text-foreground/80">
+        <p className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1">
+          <span>
           {WEDDING.groom.father} · {WEDDING.groom.mother}
-          <span className="text-xs">의 장남</span>{" "}
+          <span className="text-xs">의 장남</span>
+          </span>
           <strong className="font-bold">{WEDDING.groom.name}</strong>
         </p>
-        <p className="whitespace-nowrap">
+        <p className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1">
+          <span>
           {WEDDING.bride.father} · {WEDDING.bride.mother}
-          <span className="text-xs">의 장녀</span>{" "}
+          <span className="text-xs">의 장녀</span>
+          </span>
           <strong className="font-bold">{WEDDING.bride.name}</strong>
         </p>
       </div>

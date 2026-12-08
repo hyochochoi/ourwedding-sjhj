@@ -20,7 +20,7 @@ export type Contact = {
 
 export const GROOM_CONTACTS: Contact[] = [
   { relation: "신랑", name: "이상진", phone: "010-9385-1675" },
-  { relation: "신랑 아버지", name: "이승학", phone: "010-72361665" },
+  { relation: "신랑 아버지", name: "이승학", phone: "010-7236-1665" },
   { relation: "신랑 어머니", name: "박영미", phone: "010-8608-1665" },
 ];
 
