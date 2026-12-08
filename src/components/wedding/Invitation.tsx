@@ -16,20 +16,31 @@ function Tape({ className }: { className: string }) {
 export function Invitation() {
   return (
     <Section eyebrow="Invitation" title="초대합니다">
-      <div className="relative mx-auto my-10 max-w-[320px] px-1">
+      <div className="relative mx-auto my-10 max-w-[360px] px-1">
         <Tape className="-top-2 left-1/2 -translate-x-1/2 -rotate-3 bg-tape-blush" />
-        <div className="invitation-letter relative flex min-h-[360px] items-center justify-center rounded-md px-5 py-10 text-paper-foreground">
-          <div className="flex w-full flex-col items-center">
+        <div className="invitation-letter relative flex min-h-[440px] items-center justify-center rounded-md px-4 py-12 text-paper-foreground">
+          <div className="flex w-full flex-col items-center justify-center">
             {HANDWRITTEN_LINES.map((line, index) => (
               <img
                 key={line}
-                src={`/handwritten-invitation/line-${String(index + 1).padStart(2, "0")}.png`}
+                src={`/handwritten-invitation/line-${String(index + 1).padStart(2, "0")}.png?v=black4`}
                 alt={line}
-                width={570}
-                height={55}
-                loading="lazy"
+                width={index === 3 ? 1013 : index === 4 ? 1121 : 1280}
+                height={70}
+                loading="eager"
+                decoding="sync"
                 draggable={false}
-                className={`no-zoom w-full ${index === 0 ? "" : index === 3 ? "mt-7" : "mt-2"}`}
+                className={`no-zoom h-auto object-contain ${
+                  index === 0
+                    ? "w-[94%]"
+                    : index === 1
+                      ? "mt-5 w-[100%]"
+                      : index === 2
+                        ? "mt-5 w-[52%]"
+                        : index === 3
+                          ? "mt-14 w-[82%]"
+                          : "mt-5 w-[86%]"
+                }`}
               />
             ))}
           </div>

@@ -2,29 +2,45 @@ import heroPhoto from "@/assets/wedding-hero-portrait.jpeg.asset.json";
 
 export const COVER_PHOTO = heroPhoto.url;
 export const SHARE_PHOTO_URL = "https://ourwedding-sjhj.lovable.app/og-wedding.jpg";
-const weddingPhotoNumbers = [1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 20, 19, 18, 21, 22];
-const highResolutionPhotoUrls: Record<number, string> = {
-  4: "https://ourwedding-sjhj.lovable.app/__l5e/assets-v1/7e3a0b8b-9e5c-43ec-a0b7-7b3584e0cf22/IMG_2756.jpeg",
-  8: "https://ourwedding-sjhj.lovable.app/__l5e/assets-v1/c7db3d4a-3d72-40c8-99a4-d249a1028e84/IMG_2804.jpeg",
-  9: "https://ourwedding-sjhj.lovable.app/__l5e/assets-v1/637066df-2e0b-4da6-999f-53d1f672f311/IMG_2811.jpeg",
+const weddingPhotoFiles = [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg",
+  "08.jpg",
+  "09.jpg",
+  "10.jpg",
+  "11.jpg",
+  "12.jpg",
+  "13.jpg",
+  "14.jpg",
+  "15.jpg",
+  "16.jpg",
+  "17.jpg",
+  "18.jpg",
+  "19.jpg",
+  "20.jpg",
+  "21.jpg",
+  "22.jpg",
+  "23.jpg",
+  "24.jpg",
+] as const;
+
+const weddingPhotoDimensions: Record<number, { width: number; height: number }> = {
+  4: { width: 4672, height: 7072 },
+  14: { width: 4032, height: 3024 },
+  21: { width: 7008, height: 4672 },
+  24: { width: 7008, height: 4672 },
 };
-const landscapePhotoNumbers = new Set([12, 21]);
 
-export const WEDDING_PHOTOS = weddingPhotoNumbers.map((photoNumber) => {
-  const highResolutionSrc = highResolutionPhotoUrls[photoNumber];
-  const dimensions = highResolutionSrc
-    ? { width: 1280, height: 1920 }
-    : landscapePhotoNumbers.has(photoNumber)
-      ? { width: 1152, height: 768 }
-      : { width: 768, height: 1152 };
-
-  return {
-    src:
-      highResolutionSrc ?? `/wedding-gallery/${String(photoNumber).padStart(2, "0")}.jpg`,
-    alt: `상진과 효정의 순간 ${photoNumber}`,
-    ...dimensions,
-  };
-});
+export const WEDDING_PHOTOS = weddingPhotoFiles.map((file, i) => ({
+  src: `/wedding-gallery/${file}`,
+  alt: `상진과 효정의 순간 ${i + 1}`,
+  ...(weddingPhotoDimensions[i + 1] ?? { width: 4672, height: 7008 }),
+}));
 const invitationFilmPhotoFiles = [
   "KakaoTalk_20261107_115540288.jpg",
   "KakaoTalk_20261107_115540288_01.jpg",
