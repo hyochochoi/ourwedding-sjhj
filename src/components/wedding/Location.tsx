@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { Section } from "@/components/wedding/Section";
 import { Button } from "@/components/ui/button";
 import { WEDDING } from "@/lib/wedding-data";
-import { TMAP_APP_LINK, tmapStoreLink } from "@/lib/map-links";
+import { TMAP_APP_LINK, tmapAppLink, tmapStoreLink } from "@/lib/map-links";
 import { KakaoMap } from "@/components/wedding/KakaoMap";
 import parkingGuide from "@/assets/parking-guide.jpeg.asset.json";
 
@@ -75,7 +75,7 @@ export function Location() {
       if (!document.hidden) window.location.href = tmapStoreLink(userAgent);
     }, 1500);
     document.addEventListener("visibilitychange", clearFallback, { once: true });
-    window.location.href = TMAP_APP_LINK;
+    window.location.href = tmapAppLink(userAgent);
   }
 
   async function copyAddress() {
@@ -163,9 +163,6 @@ export function Location() {
                     loading="lazy"
                     className="w-full rounded-xl border border-border/70 object-cover"
                   />
-                  <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    사진 속 파란색 안내판을 따라 6·7호기 엘리베이터로 이동해 주세요.
-                  </figcaption>
                 </figure>
               )}
             </div>

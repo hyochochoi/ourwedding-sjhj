@@ -17,7 +17,7 @@ function PaperClip({ className, front = false }: { className?: string; front?: b
 export function Hero({ entering = false }: { entering?: boolean }) {
   return (
     <section className={`hero-invitation relative isolate min-h-[min(100svh,900px)] w-full overflow-hidden text-center${entering ? " hero-entering" : ""}`}>
-      <div className="hero-name-label absolute inset-x-5 top-[0.5%] z-20 flex justify-between text-[0.82rem] font-bold tracking-[0.16em]">
+      <div className="hero-name-label absolute inset-x-5 top-[2.5%] z-20 flex justify-between text-[0.82rem] font-bold tracking-[0.16em]">
         <span>SANGJIN</span>
         <span>HYOJEONG</span>
       </div>
@@ -51,7 +51,7 @@ export function Hero({ entering = false }: { entering?: boolean }) {
           width={1280}
           height={1920}
           draggable={false}
-          className="hero-photo-frame relative z-1 aspect-square w-full border-[5px] border-paper bg-paper object-cover object-[center_38%]"
+          className="hero-photo-frame relative z-1 aspect-square w-full object-cover object-[center_38%]"
         />
         <PaperClip front className="hero-clip-front absolute -top-[15%] left-[68%] z-10 h-[30%] w-[9%] rotate-[6deg]" />
       </div>
