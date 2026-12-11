@@ -2,63 +2,60 @@ import { Section } from "@/components/wedding/Section";
 import { WEDDING } from "@/lib/wedding-data";
 
 const HANDWRITTEN_LINES = [
-  "함께 있을 때 가장 나 다운 사람이 되게 하고,",
-  "함께 있을 때 미래를 꿈꾸게 하는 사람을 만나",
-  "올 봄, 결혼을 합니다.",
-  "부부라는 이름으로 시작하는 뜻 깊은 순간을",
-  "소중한 걸음으로 축복해주시면 감사하겠습니다.",
+  { text: "함께 있을 때 가장 나 다운 사람이 되게 하고,", width: 1215, height: 65 },
+  { text: "함께 있을 때 미래를 꿈꾸게 하는 사람을 만나", width: 1345, height: 67 },
+  { text: "올 봄, 결혼을 합니다.", width: 643, height: 73 },
+  { text: "부부라는 이름으로 시작하는 뜻 깊은 순간을", width: 1013, height: 70 },
+  { text: "소중한 걸음으로 축복해주시면 감사하겠습니다.", width: 1121, height: 70 },
 ];
 
-function Tape({ className }: { className: string }) {
-  return <span className={`absolute z-20 h-5 w-16 ${className}`} aria-hidden />;
-}
+const HANDWRITTEN_STRIP_LAYOUT = [
+  "w-[94%] -rotate-1",
+  "mt-2 w-full rotate-[0.8deg]",
+  "mt-2 w-[58%] -rotate-2",
+  "mt-5 w-[82%] rotate-[0.6deg]",
+  "mt-2 w-[86%] -rotate-[1.2deg]",
+];
 
 export function Invitation() {
   return (
     <Section eyebrow="Invitation" title="초대합니다">
-      <div className="relative mx-auto my-10 max-w-[360px] px-1">
-        <Tape className="-top-2 left-1/2 -translate-x-1/2 -rotate-3 bg-tape-blush" />
-        <div className="invitation-letter relative flex min-h-[440px] items-center justify-center rounded-md px-4 py-12 text-paper-foreground">
+      <div className="relative mx-auto my-6 w-[calc(100%+1rem)] max-w-[390px] -translate-x-2 px-1">
+        <div className="relative flex items-center justify-center px-3 py-4 text-paper-foreground">
           <div className="flex w-full flex-col items-center justify-center">
             {HANDWRITTEN_LINES.map((line, index) => (
-              <img
-                key={line}
-                src={`/handwritten-invitation/line-${String(index + 1).padStart(2, "0")}.png?v=black4`}
-                alt={line}
-                width={index === 3 ? 1013 : index === 4 ? 1121 : 1280}
-                height={70}
-                loading="eager"
-                decoding="sync"
-                draggable={false}
-                className={`no-zoom h-auto object-contain ${
-                  index === 0
-                    ? "w-[94%]"
-                    : index === 1
-                      ? "mt-5 w-[100%]"
-                      : index === 2
-                        ? "mt-5 w-[52%]"
-                        : index === 3
-                          ? "mt-14 w-[82%]"
-                          : "mt-5 w-[86%]"
-                }`}
-              />
+              <div
+                key={line.text}
+                className={`invitation-handwriting-strip ${HANDWRITTEN_STRIP_LAYOUT[index]}`}
+              >
+                <img
+                  src={`/handwritten-invitation/line-${String(index + 1).padStart(2, "0")}.png?v=black4`}
+                  alt={line.text}
+                  width={line.width}
+                  height={line.height}
+                  loading="eager"
+                  decoding="sync"
+                  draggable={false}
+                  className="no-zoom block h-auto w-full object-contain"
+                />
+              </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="mt-10 space-y-3 text-center text-[0.95rem] text-foreground/80">
+      <div className="mt-6 space-y-2 text-center text-[0.95rem] text-foreground/80">
         <p className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
           <span>
-          {WEDDING.groom.father} · {WEDDING.groom.mother}
-          <span className="text-xs">의 장남</span>
+            {WEDDING.groom.father} · {WEDDING.groom.mother}
+            <span className="text-xs">의 장남</span>
           </span>
           <strong className="font-bold">{WEDDING.groom.name}</strong>
         </p>
         <p className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
           <span>
-          {WEDDING.bride.father} · {WEDDING.bride.mother}
-          <span className="text-xs">의 장녀</span>
+            {WEDDING.bride.father} · {WEDDING.bride.mother}
+            <span className="text-xs">의 장녀</span>
           </span>
           <strong className="font-bold">{WEDDING.bride.name}</strong>
         </p>

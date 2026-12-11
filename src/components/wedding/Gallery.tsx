@@ -42,11 +42,12 @@ export function Gallery() {
               onClick={() => setSelectedIndex(i)}
             >
               <img
-                src={photo.src}
+                src={photo.previewSrc}
                 alt={photo.alt}
                 loading="lazy"
-                width={photo.width}
-                height={photo.height}
+                decoding="async"
+                width={640}
+                height={640}
                 draggable={false}
                 className="no-zoom aspect-square w-full object-cover"
               />

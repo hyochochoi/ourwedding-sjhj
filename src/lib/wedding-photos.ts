@@ -38,6 +38,7 @@ const weddingPhotoDimensions: Record<number, { width: number; height: number }> 
 
 export const WEDDING_PHOTOS = weddingPhotoFiles.map((file, i) => ({
   src: `/wedding-gallery/${file}`,
+  previewSrc: `/wedding-gallery/thumbs/${file}`,
   alt: `상진과 효정의 순간 ${i + 1}`,
   ...(weddingPhotoDimensions[i + 1] ?? { width: 4672, height: 7008 }),
 }));

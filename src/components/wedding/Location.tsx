@@ -3,16 +3,19 @@ import { toast } from "sonner";
 import { Section } from "@/components/wedding/Section";
 import { Button } from "@/components/ui/button";
 import { WEDDING } from "@/lib/wedding-data";
-import { TMAP_APP_LINK, tmapAppLink, tmapStoreLink } from "@/lib/map-links";
+import {
+  KAKAO_MAP_LINK,
+  NAVER_MAP_LINK,
+  TMAP_APP_LINK,
+  tmapAppLink,
+  tmapStoreLink,
+} from "@/lib/map-links";
 import { KakaoMap } from "@/components/wedding/KakaoMap";
 import parkingGuide from "@/assets/parking-guide.jpeg.asset.json";
 
-const q = encodeURIComponent(WEDDING.address);
-const venueName = encodeURIComponent(WEDDING.venue);
-
 const MAP_LINKS = [
-  { label: "네이버지도", href: `https://map.naver.com/p/search/${q}` },
-  { label: "카카오맵", href: `https://map.kakao.com/link/to/${venueName},${WEDDING.lat},${WEDDING.lng}` },
+  { label: "네이버지도", href: NAVER_MAP_LINK },
+  { label: "카카오맵", href: KAKAO_MAP_LINK },
 ];
 
 const DIRECTIONS = [
