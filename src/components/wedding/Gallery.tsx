@@ -1,32 +1,41 @@
-import { useRef, useState, type TouchEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
+import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
 import { Section } from "@/components/wedding/Section";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { WEDDING_PHOTOS as PHOTOS } from "@/lib/wedding-photos";
 
 export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const [loadedImageSrc, setLoadedImageSrc] = useState<string | null>(null);
+  const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const selectedPhoto = selectedIndex === null ? null : PHOTOS[selectedIndex];
 
-  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
-    touchStartX.current = event.touches.item(0)?.clientX ?? null;
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
   }
 
-  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    const startX = touchStartX.current;
-    touchStartX.current = null;
-    if (startX === null || selectedIndex === null) return;
+  function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || selectedIndex === null) return;
 
-    const touch = event.changedTouches.item(0);
-    if (!touch) return;
-
-    const delta = touch.clientX - startX;
-    if (Math.abs(delta) < 48) return;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY)) return;
 
     setSelectedIndex((index) =>
       index === null
         ? null
-        : Math.min(PHOTOS.length - 1, Math.max(0, index + (delta < 0 ? 1 : -1))),
+        : Math.min(PHOTOS.length - 1, Math.max(0, index + (deltaX < 0 ? 1 : -1))),
+    );
+  }
+
+  function moveSelectedPhoto(direction: -1 | 1) {
+    setSelectedIndex((index) =>
+      index === null ? null : Math.min(PHOTOS.length - 1, Math.max(0, index + direction)),
     );
   }
 
@@ -39,7 +48,10 @@ export function Gallery() {
               type="button"
               className="block w-full cursor-pointer"
               aria-label={`${photo.alt} 크게 보기`}
-              onClick={() => setSelectedIndex(i)}
+              onClick={() => {
+                setFailedImageSrc(null);
+                setSelectedIndex(i);
+              }}
             >
               <img
                 src={photo.previewSrc}
@@ -57,7 +69,12 @@ export function Gallery() {
       </div>
       <Dialog
         open={selectedPhoto !== null}
-        onOpenChange={(open) => !open && setSelectedIndex(null)}
+        onOpenChange={(open) => {
+          if (open) return;
+          setSelectedIndex(null);
+          setFailedImageSrc(null);
+          swipeStart.current = null;
+        }}
       >
         <DialogContent
           className="w-[calc(100%-1rem)] max-w-[900px] border-0 bg-transparent p-2 shadow-none sm:rounded-none"
@@ -67,32 +84,79 @@ export function Gallery() {
           <DialogDescription className="sr-only">{selectedPhoto?.alt ?? ""}</DialogDescription>
           {selectedPhoto && (
             <div
-              className="flex touch-pan-y justify-center"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-              onTouchCancel={() => {
-                touchStartX.current = null;
+              className="relative flex touch-pan-y justify-center overflow-hidden rounded-xl"
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => {
+                swipeStart.current = null;
               }}
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight") {
-                  setSelectedIndex((index) =>
-                    index === null ? null : Math.min(PHOTOS.length - 1, index + 1),
-                  );
+                  moveSelectedPhoto(1);
                 } else if (event.key === "ArrowLeft") {
-                  setSelectedIndex((index) => (index === null ? null : Math.max(0, index - 1)));
+                  moveSelectedPhoto(-1);
                 }
               }}
               tabIndex={0}
-              aria-label="사진을 좌우로 넘겨 볼 수 있습니다"
+              aria-label="화살표 버튼을 누르거나 사진을 좌우로 끌어 넘겨 볼 수 있습니다"
             >
               <img
-                src={selectedPhoto.src}
+                src={selectedPhoto.previewSrc}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl"
+              />
+              <img
+                key={selectedPhoto.displaySrc}
+                src={selectedPhoto.displaySrc}
                 alt={selectedPhoto.alt}
                 width={selectedPhoto.width}
                 height={selectedPhoto.height}
                 draggable={false}
-                className="no-zoom touch-none max-h-[88svh] w-auto max-w-full select-none object-contain"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                onLoad={() => setLoadedImageSrc(selectedPhoto.displaySrc)}
+                onError={() => setFailedImageSrc(selectedPhoto.displaySrc)}
+                className={`no-zoom relative z-10 max-h-[88svh] w-auto max-w-full select-none object-contain transition-opacity duration-200 ${
+                  loadedImageSrc === selectedPhoto.displaySrc ? "opacity-100" : "opacity-0"
+                }`}
               />
+              {loadedImageSrc !== selectedPhoto.displaySrc && (
+                <div
+                  className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 text-sm text-white"
+                  role="status"
+                >
+                  {failedImageSrc === selectedPhoto.displaySrc ? (
+                    "사진을 불러오지 못했습니다."
+                  ) : (
+                    <>
+                      <LoaderCircle className="mr-2 size-5 animate-spin" aria-hidden="true" />
+                      사진을 불러오는 중...
+                    </>
+                  )}
+                </div>
+              )}
+              <button
+                type="button"
+                aria-label="이전 사진"
+                disabled={selectedIndex === 0}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => moveSelectedPhoto(-1)}
+                className="absolute left-2 top-1/2 z-30 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"
+              >
+                <ChevronLeft className="size-6" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="다음 사진"
+                disabled={selectedIndex === PHOTOS.length - 1}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => moveSelectedPhoto(1)}
+                className="absolute right-2 top-1/2 z-30 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"
+              >
+                <ChevronRight className="size-6" aria-hidden="true" />
+              </button>
             </div>
           )}
         </DialogContent>

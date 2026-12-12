@@ -30,17 +30,18 @@ const weddingPhotoFiles = [
 ] as const;
 
 const weddingPhotoDimensions: Record<number, { width: number; height: number }> = {
-  4: { width: 4672, height: 7072 },
-  14: { width: 4032, height: 3024 },
-  21: { width: 7008, height: 4672 },
-  24: { width: 7008, height: 4672 },
+  4: { width: 1353, height: 2048 },
+  14: { width: 1536, height: 2048 },
+  21: { width: 1365, height: 2048 },
+  24: { width: 2048, height: 1365 },
 };
 
 export const WEDDING_PHOTOS = weddingPhotoFiles.map((file, i) => ({
   src: `/wedding-gallery/${file}`,
+  displaySrc: `/wedding-gallery/display/${file}`,
   previewSrc: `/wedding-gallery/thumbs/${file}`,
   alt: `상진과 효정의 순간 ${i + 1}`,
-  ...(weddingPhotoDimensions[i + 1] ?? { width: 4672, height: 7008 }),
+  ...(weddingPhotoDimensions[i + 1] ?? { width: 1365, height: 2048 }),
 }));
 const invitationFilmPhotoFiles = [
   "KakaoTalk_20261107_115540288.jpg",
