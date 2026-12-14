@@ -61,7 +61,7 @@ export function Hero({ entering = false }: { entering?: boolean }) {
           />
         </div>
 
-        <div className="hero-caption absolute inset-x-0 top-[75%] z-10 px-4">
+        <div className="hero-caption absolute inset-x-0 top-[77%] z-10 px-4">
           <p className="text-lg font-semibold tracking-[0.08em]">
             {WEDDING.groom.name} <span className="mx-2 font-light">—</span> {WEDDING.bride.name}
           </p>
