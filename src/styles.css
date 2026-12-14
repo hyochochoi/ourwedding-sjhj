@@ -484,6 +484,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 .hero-caption {
+  top: calc(36% + min(60vw, 260px) + 2rem);
   color: var(--paper-foreground);
   text-shadow: 0 1px 0 rgb(255 255 255 / 35%);
 }

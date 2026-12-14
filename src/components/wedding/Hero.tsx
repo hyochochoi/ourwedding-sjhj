@@ -45,7 +45,7 @@ export function Hero({ entering = false }: { entering?: boolean }) {
           <use href="#hero-heart-shape" className="hero-heart-paper" />
         </svg>
 
-        <div className="hero-photo absolute left-1/2 top-[39%] z-10 w-[min(60%,260px)] -translate-x-1/2 -rotate-[1.5deg]">
+        <div className="hero-photo absolute left-1/2 top-[36%] z-10 w-[min(60vw,260px)] -translate-x-1/2 -rotate-[1.5deg]">
           <PaperClip className="hero-clip-back absolute -top-[15%] left-[68%] z-0 h-[30%] w-[9%] rotate-[6deg]" />
           <img
             src={COVER_PHOTO}
@@ -61,7 +61,7 @@ export function Hero({ entering = false }: { entering?: boolean }) {
           />
         </div>
 
-        <div className="hero-caption absolute inset-x-0 top-[77%] z-10 px-4">
+        <div className="hero-caption absolute inset-x-0 z-10 px-4">
           <p className="text-lg font-semibold tracking-[0.08em]">
             {WEDDING.groom.name} <span className="mx-2 font-light">—</span> {WEDDING.bride.name}
           </p>
