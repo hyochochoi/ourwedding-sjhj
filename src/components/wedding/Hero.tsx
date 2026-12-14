@@ -45,7 +45,7 @@ export function Hero({ entering = false }: { entering?: boolean }) {
           <use href="#hero-heart-shape" className="hero-heart-paper" />
         </svg>
 
-        <div className="hero-photo absolute left-1/2 top-[36%] z-10 w-[min(60vw,260px)] -translate-x-1/2 -rotate-[1.5deg]">
+        <div className="hero-photo absolute left-1/2 top-[34%] z-10 w-[min(60vw,260px)] -translate-x-1/2 -rotate-[1.5deg]">
           <PaperClip className="hero-clip-back absolute -top-[15%] left-[68%] z-0 h-[30%] w-[9%] rotate-[6deg]" />
           <img
             src={COVER_PHOTO}
