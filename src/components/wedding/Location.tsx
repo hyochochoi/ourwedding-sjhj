@@ -86,7 +86,7 @@ export function Location() {
       await navigator.clipboard.writeText(WEDDING.address);
       toast.success("주소가 복사되었습니다");
     } catch {
-      toast.error("복사에 실패했어요. 주소를 길게 눌러 복사해 주세요.");
+      toast.error("복사에 실패했어요. 주소를 다시 눌러 복사해 주세요.");
     }
   }
 

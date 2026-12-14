@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Section } from "@/components/wedding/Section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
@@ -126,9 +127,9 @@ export function Guestbook() {
   }
 
   return (
-    <Section eyebrow="Constellation" title="축하의 별 띄우기">
+    <Section eyebrow="Guest book" title="축하의 별 띄우기">
       <p className="mb-4 text-center text-xs leading-relaxed text-muted-foreground">
-        밤하늘에 놓인 축하의 별을 감상해 주세요.
+        밤하늘에 별을 놓아 축하해 주세요.
         <br />
         이름과 메시지는 신랑 · 신부에게만 전해집니다.
       </p>
@@ -228,19 +229,28 @@ export function Guestbook() {
               />
             ))}
           </div>
-          <Input
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            placeholder="이름"
-            maxLength={20}
-          />
-          <Textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            rows={2}
-            maxLength={300}
-            placeholder="축하 메시지 (선택)"
-          />
+          <div className="space-y-2">
+            <Label htmlFor="guestbook-author">이름 (필수)</Label>
+            <Input
+              id="guestbook-author"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              placeholder="이름"
+              maxLength={20}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="guestbook-message">축하 메시지 (선택)</Label>
+            <Textarea
+              id="guestbook-message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={2}
+              maxLength={300}
+              placeholder="축하 메시지를 남겨주세요"
+            />
+          </div>
           <Button type="submit" disabled={saving} className="w-full rounded-full">
             {saving ? "별 띄우는 중..." : "별 띄우기"}
           </Button>

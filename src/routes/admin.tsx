@@ -95,8 +95,9 @@ function AdminPage() {
     <div className="mx-auto min-h-screen w-full max-w-[640px] px-4 py-8">
       <h1 className="serif-title text-lg">신랑 · 신부 관리</h1>
       <Tabs defaultValue="rsvp" className="mt-4">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="rsvp">참석</TabsTrigger>
+          <TabsTrigger value="reminders">리마인드</TabsTrigger>
           <TabsTrigger value="stars">별</TabsTrigger>
           <TabsTrigger value="links">링크</TabsTrigger>
           <TabsTrigger value="photos">사진·영상</TabsTrigger>
@@ -111,6 +112,10 @@ function AdminPage() {
               await login();
             }}
           />
+        </TabsContent>
+
+        <TabsContent value="reminders" className="pt-4">
+          <ReminderList rsvps={data.rsvps} />
         </TabsContent>
 
         <TabsContent value="stars" className="space-y-3 pt-4">
@@ -609,16 +614,48 @@ function RsvpList({ rsvps }: { rsvps: AdminData["rsvps"] }) {
                 {r.attendance}
               </span>
             </div>
-            <p className="mt-1 text-sm">
-              {r.guest_count}명
-              {r.reminder_consent && r.phone ? ` · 리마인드 ${r.phone}` : ""}
-            </p>
+            <p className="mt-1 text-sm">{r.guest_count}명</p>
             <p className="mt-1 text-xs text-muted-foreground">
               {new Date(r.created_at).toLocaleString("ko-KR")}
             </p>
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function ReminderList({ rsvps }: { rsvps: AdminData["rsvps"] }) {
+  const reminders = rsvps.filter((r) => r.reminder_consent && r.phone);
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-center text-lg font-semibold tracking-[0.2em]">리마인드 요청자</h2>
+      <p className="text-center text-xs text-muted-foreground">
+        예식 안내 연락에 동의한 분들의 전화번호입니다.
+      </p>
+      {reminders.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">
+          아직 리마인드 요청자가 없습니다.
+        </p>
+      ) : (
+        <div className="space-y-2">
+          {reminders.map((r) => (
+            <div key={r.id} className="soft-card flex items-center justify-between gap-3 p-4">
+              <div>
+                <p className="font-medium">
+                  {r.name}
+                  <span className="ml-2 text-xs text-muted-foreground">{r.side}측</span>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {r.attendance} · {r.guest_count}명
+                </p>
+              </div>
+              <span className="shrink-0 text-sm">{r.phone}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

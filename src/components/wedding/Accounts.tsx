@@ -37,7 +37,7 @@ function AccountRow({ account, contact }: { account: Account; contact?: Contact 
       toast.success("계좌번호가 복사되었습니다");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("복사에 실패했어요. 길게 눌러 복사해 주세요.");
+      toast.error("복사에 실패했어요. 다시 눌러 복사해 주세요.");
     }
   }
 

@@ -128,9 +128,9 @@ export function GuestPhotosSection() {
   return (
     <Section eyebrow="Guest Snap" title="사진·영상 보내기">
       <p className="mb-5 text-center text-xs leading-relaxed text-muted-foreground">
-        오늘 담아주신 장면을 보내주세요.
+        오늘 담아주신 장면을 공유해주세요.
         <br />
-        여러 장을 한 번에 올릴 수 있고, 신랑·신부만 볼 수 있어요.
+        여러 장을 한 번에 올릴 수 있고, 신랑 · 신부만 볼 수 있어요.
       </p>
       <GuestPhotosButton />
     </Section>

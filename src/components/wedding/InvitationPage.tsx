@@ -9,6 +9,7 @@ import { VenueInfo } from "@/components/wedding/VenueInfo";
 import { Accounts } from "@/components/wedding/Accounts";
 import { Guestbook } from "@/components/wedding/Guestbook";
 import { GuestPhotosSection } from "@/components/wedding/GuestPhotos";
+import { RsvpSection } from "@/components/wedding/RsvpSection";
 import { WeddingDayPopup } from "@/components/wedding/WeddingDayPopup";
 import { ThankYou } from "@/components/wedding/ThankYou";
 import { StarDivider } from "@/components/wedding/Section";
@@ -33,7 +34,13 @@ export function InvitationPage({ guestName }: { guestName?: string | null }) {
     info: <VenueInfo />,
     gift: <Accounts />,
     stars: <Guestbook />,
-    photos: <GuestPhotosSection />,
+    photos: (
+      <>
+        <GuestPhotosSection />
+        <StarDivider />
+        <RsvpSection guestName={guestName ?? undefined} />
+      </>
+    ),
     thankyou: <ThankYou guestName={guestName ?? null} />,
   };
 

@@ -50,9 +50,9 @@ export function RsvpForm({
   return (
     <form onSubmit={submit} className="space-y-4">
       <p className="text-center text-xs leading-relaxed text-muted-foreground">
-        식사 준비를 위해 여쭤봐요.
+        식사 준비를 위해 참석 여부를 받고 있어요.
         <br />
-        알려주시면 정성껏 준비하겠습니다.
+        정보를 알려주시면 정성껏 준비하겠습니다.
       </p>
       <div className="grid grid-cols-2 gap-2" aria-label="신랑 또는 신부 측">
         {(["신랑", "신부"] as const).map((value) => (
@@ -115,7 +115,7 @@ export function RsvpForm({
           checked={remind}
           onChange={(e) => setRemind(e.target.checked)}
         />
-        예식 일주일 전에 안내 연락을 받을게요
+        예식 일주일 전 안내 연락을 받을게요
       </label>
       {remind && (
         <div className="space-y-2">
