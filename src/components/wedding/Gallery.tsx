@@ -1,7 +1,13 @@
 import { useRef, useState, type PointerEvent } from "react";
-import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
 import { Section } from "@/components/wedding/Section";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { WEDDING_PHOTOS as PHOTOS } from "@/lib/wedding-photos";
 
 export function Gallery() {
@@ -77,6 +83,7 @@ export function Gallery() {
         }}
       >
         <DialogContent
+          hideClose
           className="w-[calc(100%-1rem)] max-w-[900px] border-0 bg-transparent p-2 shadow-none sm:rounded-none"
           onContextMenu={(event) => event.preventDefault()}
         >
@@ -84,7 +91,7 @@ export function Gallery() {
           <DialogDescription className="sr-only">{selectedPhoto?.alt ?? ""}</DialogDescription>
           {selectedPhoto && (
             <div
-              className="relative flex touch-pan-y justify-center overflow-hidden rounded-xl"
+              className="relative flex touch-pan-y justify-center overflow-visible rounded-xl"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
               onPointerCancel={() => {
@@ -100,6 +107,14 @@ export function Gallery() {
               tabIndex={0}
               aria-label="화살표 버튼을 누르거나 사진을 좌우로 끌어 넘겨 볼 수 있습니다"
             >
+              <DialogClose
+                type="button"
+                aria-label="사진 크게 보기 닫기"
+                onPointerDown={(event) => event.stopPropagation()}
+                className="absolute -right-1 -top-12 z-40 flex size-11 items-center justify-center rounded-full bg-black/70 text-white shadow-lg ring-1 ring-white/30 transition-colors hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:-right-12 sm:top-0"
+              >
+                <X className="size-6" aria-hidden="true" />
+              </DialogClose>
               <img
                 src={selectedPhoto.previewSrc}
                 alt=""
