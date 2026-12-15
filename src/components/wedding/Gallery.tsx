@@ -15,7 +15,9 @@ export function Gallery() {
   const [loadedImageSrc, setLoadedImageSrc] = useState<string | null>(null);
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const displayImageRef = useRef<HTMLImageElement>(null);
   const selectedPhoto = selectedIndex === null ? null : PHOTOS[selectedIndex];
+  const selectedDisplaySrc = selectedPhoto?.displaySrc;
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -30,6 +32,13 @@ export function Gallery() {
       image.src = photo.displaySrc;
     });
   }, [selectedIndex]);
+
+  useEffect(() => {
+    const image = displayImageRef.current;
+    if (image?.complete && image.naturalWidth > 0 && selectedDisplaySrc) {
+      setLoadedImageSrc(selectedDisplaySrc);
+    }
+  }, [selectedDisplaySrc]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
@@ -137,6 +146,7 @@ export function Gallery() {
               />
               <img
                 key={selectedPhoto.displaySrc}
+                ref={displayImageRef}
                 src={selectedPhoto.displaySrc}
                 alt={selectedPhoto.alt}
                 width={selectedPhoto.width}

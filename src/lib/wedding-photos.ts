@@ -29,7 +29,7 @@ const weddingPhotoFiles = [
   "24.jpg",
 ] as const;
 
-const GALLERY_VERSION = "20261215";
+const GALLERY_VERSION = "20261215-2";
 
 const weddingPhotoDimensions: Record<number, { width: number; height: number }> = {
   2: { width: 768, height: 1152 },
