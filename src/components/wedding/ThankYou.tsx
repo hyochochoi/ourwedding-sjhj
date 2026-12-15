@@ -3,7 +3,11 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/wedding/Section";
 import { WEDDING } from "@/lib/wedding-data";
-import { INVITATION_SHARE_DESCRIPTION, INVITATION_SHARE_TITLE } from "@/lib/social-preview";
+import {
+  INVITATION_SHARE_DATE,
+  INVITATION_SHARE_DESCRIPTION,
+  INVITATION_SHARE_LOCATION,
+} from "@/lib/social-preview";
 
 export function ThankYou({ guestName }: { guestName?: string | null }) {
   async function copyLink() {
@@ -16,9 +20,10 @@ export function ThankYou({ guestName }: { guestName?: string | null }) {
   }
 
   async function share() {
+    const normalizedGuestName = guestName?.trim();
     const shareData = {
-      title: guestName?.trim() ? `To. ${guestName.trim()}` : INVITATION_SHARE_TITLE,
-      text: INVITATION_SHARE_DESCRIPTION,
+      title: normalizedGuestName ? `To. ${normalizedGuestName}` : INVITATION_SHARE_DATE,
+      text: normalizedGuestName ? INVITATION_SHARE_DESCRIPTION : INVITATION_SHARE_LOCATION,
       url: window.location.href,
     };
 
