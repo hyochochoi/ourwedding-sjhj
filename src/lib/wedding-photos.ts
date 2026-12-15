@@ -29,17 +29,21 @@ const weddingPhotoFiles = [
   "24.jpg",
 ] as const;
 
+const GALLERY_VERSION = "20261215";
+
 const weddingPhotoDimensions: Record<number, { width: number; height: number }> = {
+  2: { width: 768, height: 1152 },
+  11: { width: 768, height: 1147 },
   4: { width: 1353, height: 2048 },
-  14: { width: 1536, height: 2048 },
+  15: { width: 1536, height: 2048 },
   21: { width: 1365, height: 2048 },
   24: { width: 2048, height: 1365 },
 };
 
 export const WEDDING_PHOTOS = weddingPhotoFiles.map((file, i) => ({
-  src: `/wedding-gallery/${file}`,
-  displaySrc: `/wedding-gallery/display/${file}`,
-  previewSrc: `/wedding-gallery/thumbs/${file}`,
+  src: `/wedding-gallery/${file}?v=${GALLERY_VERSION}`,
+  displaySrc: `/wedding-gallery/display/${file}?v=${GALLERY_VERSION}`,
+  previewSrc: `/wedding-gallery/thumbs/${file}?v=${GALLERY_VERSION}`,
   alt: `상진과 효정의 순간 ${i + 1}`,
   ...(weddingPhotoDimensions[i + 1] ?? { width: 1365, height: 2048 }),
 }));

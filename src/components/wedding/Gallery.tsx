@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight, LoaderCircle, X } from "lucide-react";
 import { Section } from "@/components/wedding/Section";
 import {
@@ -16,6 +16,20 @@ export function Gallery() {
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const selectedPhoto = selectedIndex === null ? null : PHOTOS[selectedIndex];
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    [selectedIndex - 1, selectedIndex + 1].forEach((index) => {
+      const photo = PHOTOS[index];
+      if (!photo) return;
+
+      const image = new Image();
+      image.decoding = "async";
+      image.fetchPriority = "low";
+      image.src = photo.displaySrc;
+    });
+  }, [selectedIndex]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
