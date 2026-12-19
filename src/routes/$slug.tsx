@@ -10,9 +10,7 @@ export const Route = createFileRoute("/$slug")({
   },
   loader: ({ params }) => getInviteeName({ data: { code: params.slug.slice(3) } }),
   head: ({ loaderData }) => ({
-    meta: invitationPreviewMeta(
-      loaderData ? `To. ${loaderData}` : INVITATION_SHARE_TITLE,
-    ),
+    meta: invitationPreviewMeta(loaderData ? `To.${loaderData}` : INVITATION_SHARE_TITLE),
   }),
   component: Page,
 });

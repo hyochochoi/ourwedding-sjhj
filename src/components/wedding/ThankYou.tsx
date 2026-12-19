@@ -3,9 +3,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/wedding/Section";
 import { WEDDING } from "@/lib/wedding-data";
-import { INVITATION_SHARE_DESCRIPTION, INVITATION_SHARE_TITLE } from "@/lib/social-preview";
 
-export function ThankYou({ guestName }: { guestName?: string | null }) {
+export function ThankYou() {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -16,20 +15,13 @@ export function ThankYou({ guestName }: { guestName?: string | null }) {
   }
 
   async function share() {
-    const normalizedGuestName = guestName?.trim();
-    const shareData = {
-      title: normalizedGuestName ? `To. ${normalizedGuestName}` : INVITATION_SHARE_TITLE,
-      text: INVITATION_SHARE_DESCRIPTION,
-      url: window.location.href,
-    };
-
     if (!navigator.share) {
       await copyLink();
       return;
     }
 
     try {
-      await navigator.share(shareData);
+      await navigator.share({ url: window.location.href });
     } catch (error) {
       if (error instanceof DOMException && error.name !== "AbortError") {
         toast.error("공유를 시작하지 못했어요.");

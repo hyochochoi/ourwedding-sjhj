@@ -6,9 +6,7 @@ import { invitationPreviewMeta, INVITATION_SHARE_TITLE } from "@/lib/social-prev
 export const Route = createFileRoute("/i/$code")({
   loader: ({ params }) => getInviteeName({ data: { code: params.code } }),
   head: ({ loaderData }) => ({
-    meta: invitationPreviewMeta(
-      loaderData ? `To. ${loaderData}` : INVITATION_SHARE_TITLE,
-    ),
+    meta: invitationPreviewMeta(loaderData ? `To.${loaderData}` : INVITATION_SHARE_TITLE),
   }),
   component: Page,
 });

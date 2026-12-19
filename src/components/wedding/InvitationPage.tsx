@@ -41,7 +41,7 @@ export function InvitationPage({ guestName }: { guestName?: string | null }) {
         <RsvpSection guestName={guestName ?? undefined} />
       </>
     ),
-    thankyou: <ThankYou guestName={guestName ?? null} />,
+    thankyou: <ThankYou />,
   };
 
   return (
