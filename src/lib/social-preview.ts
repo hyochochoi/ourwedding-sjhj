@@ -9,8 +9,8 @@ export function invitationPreviewMeta(title: string) {
   return [
     { title },
     { name: "description", content: INVITATION_SHARE_DESCRIPTION },
-    { property: "og:title", content: INVITATION_SHARE_DATE },
-    { property: "og:description", content: INVITATION_SHARE_LOCATION },
+    { property: "og:title", content: title },
+    { property: "og:description", content: INVITATION_SHARE_DESCRIPTION },
     { property: "og:type", content: "website" },
     { property: "og:image", content: SHARE_PHOTO_URL },
     { property: "og:image:width", content: "768" },
