@@ -7,9 +7,11 @@ import {
 import { SHARE_PHOTO_URL } from "./wedding-photos";
 
 describe("invitation share preview", () => {
-  it("keeps the existing title and puts the date and venue on separate description lines", () => {
+  it("uses the requested general-link title and puts the date and venue on separate description lines", () => {
     const meta = invitationPreviewMeta(INVITATION_SHARE_TITLE);
 
+    expect(INVITATION_SHARE_TITLE).toBe("2027.03.14 | 이상진♥최효정 결혼합니다.");
+    expect(meta).toContainEqual({ title: "2027.03.14 | 이상진♥최효정 결혼합니다." });
     expect(meta).toContainEqual({ property: "og:title", content: INVITATION_SHARE_TITLE });
     expect(meta).toContainEqual({
       property: "og:description",

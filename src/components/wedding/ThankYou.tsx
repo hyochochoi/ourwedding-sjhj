@@ -2,9 +2,12 @@ import { Link2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/wedding/Section";
+import { INVITATION_SHARE_DESCRIPTION, INVITATION_SHARE_TITLE } from "@/lib/social-preview";
 import { WEDDING } from "@/lib/wedding-data";
 
-export function ThankYou() {
+export function ThankYou({ guestName }: { guestName?: string | null }) {
+  const shareTitle = guestName?.trim() ? `To.${guestName.trim()}` : INVITATION_SHARE_TITLE;
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -21,7 +24,11 @@ export function ThankYou() {
     }
 
     try {
-      await navigator.share({ url: window.location.href });
+      await navigator.share({
+        title: shareTitle,
+        text: INVITATION_SHARE_DESCRIPTION,
+        url: window.location.href,
+      });
     } catch (error) {
       if (error instanceof DOMException && error.name !== "AbortError") {
         toast.error("공유를 시작하지 못했어요.");
@@ -37,6 +44,7 @@ export function ThankYou() {
         controls
         playsInline
         preload="metadata"
+        muted
         aria-label="감사 영상"
       />
       <p className="mt-7 text-center text-sm leading-relaxed text-foreground/90">

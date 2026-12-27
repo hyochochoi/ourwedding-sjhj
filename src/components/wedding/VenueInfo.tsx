@@ -3,7 +3,10 @@ import { Section } from "@/components/wedding/Section";
 
 const CARDS = [
   { title: "식사 안내", lines: ["• 뷔페식", "• 동일층(9층) 연회장 이용"] },
-  { title: "주차 안내", lines: ["• 하객 주차 2시간 무료", "• 9층 주차 정산기 등록 필요"] },
+  {
+    title: "주차 안내",
+    lines: ["• 하객 주차 2시간 무료 (이후 10분당 500원)", "• 9층 주차 정산기 등록 필요"],
+  },
   { title: "ATM 안내", lines: ["• 웨딩홀 9층 ATM 1대", "• 도보 2분 기업은행 ATM"] },
   {
     title: "포토부스 안내",

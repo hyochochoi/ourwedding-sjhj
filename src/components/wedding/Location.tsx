@@ -1,4 +1,4 @@
-import { BusFront, CarFront, Copy, MapPin, TrainFront } from "lucide-react";
+import { BusFront, CarFront, Copy, MapPin, Phone, TrainFront } from "lucide-react";
 import { toast } from "sonner";
 import { Section } from "@/components/wedding/Section";
 import { Button } from "@/components/ui/button";
@@ -96,7 +96,9 @@ export function Location() {
         <p className="serif-title text-base">
           {WEDDING.venue} {WEDDING.hall}
         </p>
-        <p className="text-xs leading-relaxed text-muted-foreground">{WEDDING.address}</p>
+        <p className="whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
+          {WEDDING.address.replace(", ", ",\n")}
+        </p>
         <Button
           variant="ghost"
           size="sm"
@@ -104,6 +106,11 @@ export function Location() {
           onClick={copyAddress}
         >
           <Copy className="size-3.5" /> 주소 복사
+        </Button>
+        <Button variant="ghost" size="sm" className="rounded-full text-primary" asChild>
+          <a href="tel:0318158588" aria-label="웨스턴빌리프 전화 문의 031-815-8588">
+            <Phone className="size-3.5" /> 031-815-8588
+          </a>
         </Button>
       </div>
 

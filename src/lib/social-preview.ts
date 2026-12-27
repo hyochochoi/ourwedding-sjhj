@@ -1,6 +1,6 @@
 import { SHARE_PHOTO_URL } from "@/lib/wedding-photos";
 
-export const INVITATION_SHARE_TITLE = "이상진♥최효정 결혼합니다.";
+export const INVITATION_SHARE_TITLE = "2027.03.14 | 이상진♥최효정 결혼합니다.";
 export const INVITATION_SHARE_DATE = "2027년 03월 14일 일요일 오후 1시";
 export const INVITATION_SHARE_LOCATION = "일산 웨스턴빌리프 9F";
 export const INVITATION_SHARE_DESCRIPTION = `${INVITATION_SHARE_DATE}\n${INVITATION_SHARE_LOCATION}`;
