@@ -11,10 +11,12 @@ import {
 describe("venue map links", () => {
   it("searches the exact wedding address in Naver and Kakao Maps", () => {
     const address = encodeURIComponent(
-      "경기도 고양시 일산동구 정발산로 24, 웨스턴타워 3차 웨스턴빌리프",
+      "경기도 고양시 일산동구 정발산로 24, 웨스턴 타워 3차 웨스턴 빌리프 웨딩홀 9층",
     );
 
-    expect(WEDDING.address).toBe("경기도 고양시 일산동구 정발산로 24, 웨스턴타워 3차 웨스턴빌리프");
+    expect(WEDDING.address).toBe(
+      "경기도 고양시 일산동구 정발산로 24, 웨스턴 타워 3차 웨스턴 빌리프 웨딩홀 9층",
+    );
     expect(NAVER_MAP_LINK).toBe(`https://map.naver.com/p/search/${address}`);
     expect(KAKAO_MAP_LINK).toBe(`https://map.kakao.com/link/search/${address}`);
   });

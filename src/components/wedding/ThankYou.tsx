@@ -2,11 +2,19 @@ import { Link2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/wedding/Section";
-import { INVITATION_SHARE_DESCRIPTION, INVITATION_SHARE_TITLE } from "@/lib/social-preview";
+import {
+  INVITATION_GENERAL_SHARE_DESCRIPTION,
+  INVITATION_PERSONAL_SHARE_DESCRIPTION,
+  INVITATION_SHARE_TITLE,
+} from "@/lib/social-preview";
 import { WEDDING } from "@/lib/wedding-data";
 
 export function ThankYou({ guestName }: { guestName?: string | null }) {
-  const shareTitle = guestName?.trim() ? `To.${guestName.trim()}` : INVITATION_SHARE_TITLE;
+  const invitee = guestName?.trim();
+  const shareTitle = invitee ? `To.${invitee}` : INVITATION_SHARE_TITLE;
+  const shareDescription = invitee
+    ? INVITATION_PERSONAL_SHARE_DESCRIPTION
+    : INVITATION_GENERAL_SHARE_DESCRIPTION;
 
   async function copyLink() {
     try {
@@ -26,7 +34,7 @@ export function ThankYou({ guestName }: { guestName?: string | null }) {
     try {
       await navigator.share({
         title: shareTitle,
-        text: INVITATION_SHARE_DESCRIPTION,
+        text: shareDescription,
         url: window.location.href,
       });
     } catch (error) {

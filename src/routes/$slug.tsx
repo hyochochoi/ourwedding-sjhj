@@ -1,7 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PersonalInvitation } from "@/components/wedding/PersonalInvitation";
 import { getInviteeName } from "@/lib/invitation.functions";
-import { invitationPreviewMeta, INVITATION_SHARE_TITLE } from "@/lib/social-preview";
+import {
+  invitationPreviewMeta,
+  INVITATION_PERSONAL_SHARE_DESCRIPTION,
+  INVITATION_SHARE_TITLE,
+} from "@/lib/social-preview";
 
 /** 개인 초대 링크: /to-영어이름 */
 export const Route = createFileRoute("/$slug")({
@@ -10,7 +14,9 @@ export const Route = createFileRoute("/$slug")({
   },
   loader: ({ params }) => getInviteeName({ data: { code: params.slug.slice(3) } }),
   head: ({ loaderData }) => ({
-    meta: invitationPreviewMeta(loaderData ? `To.${loaderData}` : INVITATION_SHARE_TITLE),
+    meta: loaderData
+      ? invitationPreviewMeta(`To.${loaderData}`, INVITATION_PERSONAL_SHARE_DESCRIPTION)
+      : invitationPreviewMeta(INVITATION_SHARE_TITLE),
   }),
   component: Page,
 });

@@ -58,7 +58,7 @@ const DIRECTIONS = [
       </>,
       <>
         B2층 주차 시 CGV 엘리베이터 탑승 후 B1층 하차
-        <br />→ 건너편 6, 7호기 엘리베이터 이용 · <strong>9F 웨딩홀</strong>
+        <br />→ 건너편 6, 7호기 엘리베이터 이용 · <strong>9층 웨딩홀</strong>
       </>,
     ],
   },
@@ -167,7 +167,7 @@ export function Location() {
                 <figure className="mt-4">
                   <img
                     src={parkingGuide.url}
-                    alt={`B동 지하주차장에서 ${WEDDING.venue} 웨딩홀 9층 엘리베이터를 안내하는 표지`}
+                    alt={`B동 지하주차장에서 ${WEDDING.venue} ${WEDDING.hall} 엘리베이터를 안내하는 표지`}
                     width={1920}
                     height={1441}
                     loading="lazy"

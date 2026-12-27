@@ -37,7 +37,12 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
   }
 
   return (
-    <div className={cn("classic-intro cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground", leaving && "classic-intro-leaving")}>
+    <div
+      className={cn(
+        "classic-intro cover-paper fixed inset-0 z-50 overflow-y-auto bg-background px-6 text-foreground",
+        leaving && "classic-intro-leaving",
+      )}
+    >
       <div className="mx-auto flex min-h-full max-w-[320px] flex-col items-center justify-center py-10">
         <div className={cn("envelope-welcome", phase !== "closed" && "envelope-welcome-hidden")}>
           <h1 className="flex flex-col font-cover text-[4.0rem] leading-[0.8] text-primary">
@@ -78,7 +83,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             </p>
             <div className="mt-7 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
               <p>2027.03.14 일요일 오후 1시</p>
-              <p>일산 웨스턴빌리프 웨딩홀(9F)</p>
+              <p>웨스턴빌리프 웨딩홀 9층</p>
             </div>
           </div>
 
