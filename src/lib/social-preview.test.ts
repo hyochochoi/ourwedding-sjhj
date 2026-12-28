@@ -23,7 +23,7 @@ describe("invitation share preview", () => {
       content: INVITATION_GENERAL_SHARE_DESCRIPTION,
     });
     expect(meta).toContainEqual({ property: "og:image", content: SHARE_PHOTO_URL });
-    expect(INVITATION_GENERAL_SHARE_DESCRIPTION).toBe("일요일 오후 1시\r\n웨스턴빌리프 웨딩홀 9층");
+    expect(INVITATION_GENERAL_SHARE_DESCRIPTION).toBe("일요일 오후 1시\n웨스턴빌리프 웨딩홀");
   });
 
   it("uses the invitee name and full date in the personal-link preview", () => {
@@ -39,7 +39,7 @@ describe("invitation share preview", () => {
       content: INVITATION_PERSONAL_SHARE_DESCRIPTION,
     });
     expect(INVITATION_PERSONAL_SHARE_DESCRIPTION).toBe(
-      "2027년 03월 14일 일요일 오후 1시\r\n웨스턴빌리프 웨딩홀 9층",
+      "2027년 03월 14일 일요일 오후 1시\n웨스턴빌리프 웨딩홀",
     );
   });
 });

@@ -83,7 +83,7 @@ export function Envelope({ guestName, onClose }: { guestName: string; onClose: (
             </p>
             <div className="mt-7 space-y-1 text-[0.7rem] leading-snug tracking-wide text-paper-foreground/90">
               <p>2027.03.14 일요일 오후 1시</p>
-              <p>웨스턴빌리프 웨딩홀 9층</p>
+              <p>웨스턴빌리프 웨딩홀</p>
             </div>
           </div>
 

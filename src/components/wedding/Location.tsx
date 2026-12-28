@@ -94,7 +94,7 @@ export function Location() {
     <Section eyebrow="Location" title="오시는 길">
       <div className="soft-card space-y-2 p-5 text-center">
         <p className="serif-title text-base">
-          {WEDDING.venue} {WEDDING.hall}
+          {WEDDING.venue}
         </p>
         <p className="whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
           {WEDDING.address.replace(", ", ",\n")}
