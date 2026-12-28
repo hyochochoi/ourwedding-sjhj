@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import {
   INVITATION_SHARE_TITLE,
 } from "@/lib/social-preview";
 import { WEDDING } from "@/lib/wedding-data";
+import { initializeKakaoShare, sendKakaoInvitation } from "@/lib/kakao-share";
 
 export function ThankYou({ guestName }: { guestName?: string | null }) {
   const invitee = guestName?.trim();
@@ -15,6 +17,12 @@ export function ThankYou({ guestName }: { guestName?: string | null }) {
   const shareDescription = invitee
     ? INVITATION_PERSONAL_SHARE_DESCRIPTION
     : INVITATION_GENERAL_SHARE_DESCRIPTION;
+
+  useEffect(() => {
+    void initializeKakaoShare().catch((error: unknown) => {
+      console.error("Failed to initialize Kakao share", error);
+    });
+  }, []);
 
   async function copyLink() {
     try {
@@ -25,22 +33,16 @@ export function ThankYou({ guestName }: { guestName?: string | null }) {
     }
   }
 
-  async function share() {
-    if (!navigator.share) {
-      await copyLink();
-      return;
-    }
-
+  function share() {
     try {
-      await navigator.share({
+      sendKakaoInvitation({
         title: shareTitle,
-        text: shareDescription,
+        description: shareDescription,
         url: window.location.href,
       });
     } catch (error) {
-      if (error instanceof DOMException && error.name !== "AbortError") {
-        toast.error("공유를 시작하지 못했어요.");
-      }
+      console.error("Failed to share invitation with Kakao", error);
+      toast.error("카카오톡 공유를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.");
     }
   }
 
